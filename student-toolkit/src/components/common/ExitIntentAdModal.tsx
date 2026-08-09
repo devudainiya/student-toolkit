@@ -1,0 +1,80 @@
+import React, { useState, useEffect } from 'react';
+import { useAuth } from '../../context/AuthContext';
+import { Sparkles, X, Gift, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+export const ExitIntentAdModal: React.FC = () => {
+  const { user } = useAuth();
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    // Hide exit intent for premium users or if already shown this session
+    if (user?.role === 'premium') return;
+    if (sessionStorage.getItem('st_exit_intent_shown')) return;
+
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0) {
+        setIsVisible(true);
+        sessionStorage.setItem('st_exit_intent_shown', 'true');
+      }
+    };
+
+    document.addEventListener('mouseleave', handleMouseLeave);
+    return () => document.removeEventListener('mouseleave', handleMouseLeave);
+  }, [user]);
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative p-6 space-y-6">
+        <button
+          onClick={() => setIsVisible(false)}
+          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-full bg-slate-100 dark:bg-slate-800 transition-colors"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="space-y-3 text-center pt-2">
+          <div className="inline-flex p-3 bg-amber-500/10 text-amber-500 rounded-2xl">
+            <Gift className="w-8 h-8" />
+          </div>
+          <h3 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+            Before You Leave!
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Get <span className="font-bold text-amber-500">Student Plus Premium</span> for $2.49/mo (50% Off Student Pass) and permanently remove all ads, unlock unlimited Gemini 3.6 AI usage, and saved cloud history.
+          </p>
+        </div>
+
+        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 space-y-2.5 text-xs">
+          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" /> 100% Ad-Free Experience across 250+ Tools
+          </div>
+          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" /> Unlimited AI Essay Outlines & Math Solvers
+          </div>
+          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" /> Priority Processing & Unlimited PDF Downloads
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Link
+            to="/pricing"
+            onClick={() => setIsVisible(false)}
+            className="w-full py-3.5 px-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg"
+          >
+            <Sparkles className="w-4 h-4" /> Claim 50% Off Student Pass
+          </Link>
+          <button
+            onClick={() => setIsVisible(false)}
+            className="w-full py-2 text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+          >
+            No thanks, continue with free ads
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

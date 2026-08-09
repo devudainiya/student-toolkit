@@ -1,0 +1,6 @@
+{
+  "name": "Student Toolkit",
+  "description": "Enterprise-grade SaaS foundation for 250+ student productivity tools including Calculators, PDF tools, AI tools, Writing tools, and Study tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

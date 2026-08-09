@@ -1,0 +1,45 @@
+import { ToolConfig } from '../../../../types';
+
+export const toolConfig: ToolConfig = {
+  id: 'scientific-calculator',
+  slug: 'scientific-calculator',
+  name: 'Scientific & Function Calculator',
+  shortDescription: 'Advanced academic scientific calculator supporting trigonometry, logarithms, powers, memory functions, and expression history.',
+  category: 'calculators',
+  difficulty: 'Intermediate',
+  iconName: 'Calculator',
+  version: '1.0.0',
+  author: 'Student Toolkit Team',
+  publishDate: '2026-08-04',
+  updatedDate: '2026-08-04',
+  status: 'active',
+  isPopular: true,
+  isTrending: true,
+  isNew: true,
+  estimatedTime: 'Instant',
+  features: [
+    'Trigonometrics: sin, cos, tan, asin, acos, atan (Deg/Rad)',
+    'Logarithmic & Exponential: log10, ln, e^x, x^y, sqrt, cube root',
+    'Academic Constants: Pi, Euler e, Golden Ratio phi',
+    'Interactive calculation history log with instant recall',
+    'Memory functions: MC, MR, M+, M-',
+  ],
+  tags: ['calculator', 'scientific', 'math', 'trigonometry', 'physics', 'algebra'],
+  relatedToolIds: ['gpa-calculator'],
+  adPlacements: ['sidebar', 'inline'],
+  analyticsConfig: {
+    eventCategory: 'MathTools',
+  },
+  searchIndexConfig: {
+    weight: 2,
+    boostedTerms: ['scientific calculator', 'trig calculator', 'sin cos tan online', 'math solver'],
+  },
+  seo: {
+    title: 'Free Online Scientific Calculator | Academic Math & Physics Solver',
+    metaDescription: 'Free online scientific calculator for high school and college students. Compute trig, exponents, logs, factorials, and complex equations.',
+    keywords: ['scientific calculator', 'online calculator', 'trigonometry calculator', 'logarithm solver', 'math student calculator'],
+    applicationCategory: 'EducationalApplication',
+    ratingValue: 4.96,
+    ratingCount: 1420,
+  },
+};
