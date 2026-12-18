@@ -6,7 +6,7 @@
   "scripts": {
     "type-check": "tsc --noEmit",
     "dev": "npx tsx server.ts",
-    "build": "tsc && vite build",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.cjs",
@@ -17,8 +17,9 @@
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
     "dotenv": "^17.2.3",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "express-rate-limit": "^8.6.2",
+    "helmet": "^8.3.1",
     "jszip": "^3.10.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
@@ -26,12 +27,11 @@
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-markdown": "^10.1.0",
-    "react-router-dom": "^7.11.0",
+    "react-router-dom": "^7.18.8",
     "recharts": "^3.10.1",
-    "vite": "^6.2.3"
+    "vite": "^6.4.6"
   },
   "devDependencies": {
-    "tsx": "^4.19.2",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
@@ -39,7 +39,7 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.1.14",
     "ts-node": "^10.9.2",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "tsx": "^4.19.2",
+    "typescript": "~5.8.2"
   }
 }

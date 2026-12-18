@@ -18,7 +18,6 @@ import {
   X,
   Command,
   Sparkles,
-  Grid,
 } from 'lucide-react';
 
 export interface HeaderProps {
@@ -46,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
             <span className="font-extrabold text-lg text-slate-900 dark:text-slate-100 tracking-tight block leading-none">
               Student<span className="text-blue-600 dark:text-blue-400">Toolkit</span>
             </span>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mt-0.5">
+            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mt-0.5">
               Enterprise Suite
             </span>
           </div>
@@ -73,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
               className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 py-4 transition"
             >
               <span>Categories</span>
-              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${megaMenuOpen ? 'rotate-180 text-blue-500' : ''}`} />
+              <ChevronDown className={`w-4 h-4 text-slate-400 dark:text-slate-500 transition-transform ${megaMenuOpen ? 'rotate-180 text-blue-500' : ''}`} />
             </button>
 
             {megaMenuOpen && <MegaMenu onClose={() => setMegaMenuOpen(false)} />}
@@ -115,9 +114,9 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
             onClick={openSearch}
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 text-xs font-medium transition border border-slate-200 dark:border-slate-700/60"
           >
-            <Search className="w-3.5 h-3.5 text-slate-400" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400" />
             <span className="hidden sm:inline">Search 250+ tools...</span>
-            <kbd className="hidden lg:inline-flex items-center gap-0.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-700">
+            <kbd className="hidden lg:inline-flex items-center gap-0.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
               <Command className="w-2.5 h-2.5" /> K
             </kbd>
           </button>
@@ -140,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+            className="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -152,22 +151,22 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-150">
+        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-150 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-bold text-slate-900 dark:text-slate-100"
+            className="block py-2 text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400"
           >
             All Tools
           </Link>
           <div className="space-y-1 pl-2">
-            <span className="text-[10px] font-bold uppercase text-slate-400">Categories</span>
+            <span className="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">Categories</span>
             {CATEGORY_LIST.map((cat) => (
               <Link
                 key={cat.id}
                 to={`/${cat.slug}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium"
+                className="block py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium"
               >
                 {cat.name}
               </Link>

@@ -23,7 +23,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ onClose }) => {
 
   return (
     <div
-      className="fixed top-16 left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+      className="fixed top-16 left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200 max-h-[calc(100vh-5rem)] overflow-y-auto"
       onMouseLeave={onClose}
     >
       <div className="max-w-7xl mx-auto p-6 grid grid-cols-12 gap-6">

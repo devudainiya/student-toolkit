@@ -28,7 +28,10 @@ export class PromptEngine {
         ? '\nFormat your response exclusively as valid JSON without extra markdown wrapper fences.'
         : '\nProvide plain formatted text.';
 
-    return `${baseInstruction}${formatInstructions}\nDo NOT output disclaimer meta-commentary like "Here is your response:". Begin immediately with the structured output.`;
+    const mathAndTextRule =
+      '\nIMPORTANT WRITING STYLE: Never use raw LaTeX syntax, dollar signs ($), \\frac, \\text, or code math markup. Write all math formulas, variables, and expressions in simple, human-readable plain text (e.g. use m, R, v0, mu or µ, 2/5, sqrt(x), x^2, pi, theta). Write all content so a human can read it easily without needing a LaTeX renderer.';
+
+    return `${baseInstruction}${formatInstructions}${mathAndTextRule}\nDo NOT output disclaimer meta-commentary like "Here is your response:". Begin immediately with the structured output.`;
   }
 }
 

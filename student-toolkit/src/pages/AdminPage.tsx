@@ -37,6 +37,7 @@ import {
 export const AdminPage: React.FC = () => {
   const {
     isAdminLoggedIn,
+    isAdminChecking,
     loginAdmin,
     logoutAdmin,
     featureToggles,
@@ -108,15 +109,16 @@ export const AdminPage: React.FC = () => {
   ]);
 
   // Handle Login
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const success = loginAdmin(passwordInput);
-    if (!success) {
-      setLoginError('Invalid password. Demo admin password is "admin123"');
-    } else {
-      setLoginError('');
-    }
+    const result = await loginAdmin(passwordInput);
+    setPasswordInput('');
+    setLoginError(result.ok ? '' : result.error || 'Invalid password.');
   };
+
+  if (isAdminChecking) {
+    return <div className="max-w-md mx-auto my-16 px-4 text-center text-sm text-slate-500">Checking session…</div>;
+  }
 
   if (!isAdminLoggedIn) {
     return (
@@ -487,17 +489,17 @@ export const AdminPage: React.FC = () => {
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {Object.entries(adUnits).map(([unit, enabled]) => (
-                  <div key={unit} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                {adUnits.map((ad) => (
+                  <div key={ad.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <div>
-                      <span className="font-extrabold text-xs capitalize block">{unit.replace(/([A-Z])/g, ' $1')}</span>
-                      <span className="text-[10px] text-slate-400">Google AdSense / Custom HTML</span>
+                      <span className="font-extrabold text-xs capitalize block">{ad.label}</span>
+                      <span className="text-[10px] text-slate-400">{ad.placement} • {ad.format} • Slot {ad.slotId}</span>
                     </div>
                     <button
-                      onClick={() => toggleAdUnit(unit as any)}
-                      className={`px-3 py-1 rounded-xl text-xs font-bold ${enabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}
+                      onClick={() => toggleAdUnit(ad.id)}
+                      className={`px-3 py-1 rounded-xl text-xs font-bold ${ad.isActive ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}
                     >
-                      {enabled ? 'Active' : 'Disabled'}
+                      {ad.isActive ? 'Active' : 'Disabled'}
                     </button>
                   </div>
                 ))}
@@ -513,17 +515,17 @@ export const AdminPage: React.FC = () => {
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {Object.entries(featureToggles).map(([feat, enabled]) => (
-                  <div key={feat} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                {featureToggles.map((toggle) => (
+                  <div key={toggle.key} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <div>
-                      <span className="font-extrabold text-xs capitalize block">{feat.replace(/([A-Z])/g, ' $1')}</span>
-                      <span className="text-[10px] text-slate-400">Platform Capability</span>
+                      <span className="font-extrabold text-xs capitalize block">{toggle.label}</span>
+                      <span className="text-[10px] text-slate-400">{toggle.description}</span>
                     </div>
                     <button
-                      onClick={() => toggleFeature(feat as any)}
-                      className={`px-3 py-1 rounded-xl text-xs font-bold ${enabled ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'}`}
+                      onClick={() => toggleFeature(toggle.key)}
+                      className={`px-3 py-1 rounded-xl text-xs font-bold ${toggle.isEnabled ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'}`}
                     >
-                      {enabled ? 'Enabled' : 'Disabled'}
+                      {toggle.isEnabled ? 'Enabled' : 'Disabled'}
                     </button>
                   </div>
                 ))}

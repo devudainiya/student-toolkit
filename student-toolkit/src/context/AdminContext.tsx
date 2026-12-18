@@ -1,12 +1,13 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { AdminFeatureToggle, AdUnitConfig, SiteSettings } from '../types';
 import { INITIAL_FEATURE_TOGGLES, INITIAL_AD_UNITS, SITE_CONFIG } from '../config/siteConfig';
 import { getFeatureToggles, saveFeatureToggles } from '../lib/storage';
 
 interface AdminContextType {
   isAdminLoggedIn: boolean;
-  loginAdmin: (pass: string) => boolean;
-  logoutAdmin: () => void;
+  isAdminChecking: boolean;
+  loginAdmin: (pass: string) => Promise<{ ok: boolean; error?: string }>;
+  logoutAdmin: () => Promise<void>;
   featureToggles: AdminFeatureToggle[];
   toggleFeature: (key: string) => void;
   adUnits: AdUnitConfig[];
@@ -18,27 +19,51 @@ interface AdminContextType {
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
 export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState<boolean>(() => {
-    return localStorage.getItem('st_admin_token') === 'active_admin_session';
-  });
+  // SECURITY: admin login is verified by the server (password in the ADMIN_PASSWORD environment variable).
+  // The browser only holds an HttpOnly signed cookie that JavaScript cannot read or forge.
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState<boolean>(false);
+  const [isAdminChecking, setIsAdminChecking] = useState<boolean>(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/admin/session', { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json() : { authenticated: false }))
+      .then((d) => { if (!cancelled) setIsAdminLoggedIn(Boolean(d.authenticated)); })
+      .catch(() => { if (!cancelled) setIsAdminLoggedIn(false); })
+      .finally(() => { if (!cancelled) setIsAdminChecking(false); });
+    return () => { cancelled = true; };
+  }, []);
 
   const [featureToggles, setFeatureToggles] = useState<AdminFeatureToggle[]>(getFeatureToggles);
   const [adUnits, setAdUnits] = useState<AdUnitConfig[]>(INITIAL_AD_UNITS);
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(SITE_CONFIG);
 
-  const loginAdmin = (pass: string): boolean => {
-    // Admin password for SaaS demo portal
-    if (pass === 'admin123' || pass === 'admin') {
-      setIsAdminLoggedIn(true);
-      localStorage.setItem('st_admin_token', 'active_admin_session');
-      return true;
+  const loginAdmin = async (pass: string): Promise<{ ok: boolean; error?: string }> => {
+    try {
+      const r = await fetch('/api/admin/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.authenticated) {
+        setIsAdminLoggedIn(true);
+        return { ok: true };
+      }
+      return { ok: false, error: d.error || 'Login failed.' };
+    } catch {
+      return { ok: false, error: 'Could not reach the server.' };
     }
-    return false;
   };
 
-  const logoutAdmin = () => {
+  const logoutAdmin = async () => {
     setIsAdminLoggedIn(false);
-    localStorage.removeItem('st_admin_token');
+    try {
+      await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+    } catch {
+      /* ignore */
+    }
   };
 
   const toggleFeature = (key: string) => {
@@ -63,6 +88,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <AdminContext.Provider
       value={{
         isAdminLoggedIn,
+        isAdminChecking,
         loginAdmin,
         logoutAdmin,
         featureToggles,

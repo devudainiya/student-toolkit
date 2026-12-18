@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { jwtEngine, csrfEngine, sanitizeInput } from '../services/security';
+import { csrfEngine, sanitizeInput } from '../services/security';
 
 export type UserRole = 'free' | 'registered' | 'premium' | 'admin' | 'superadmin';
 export type AuthProviderType = 'email' | 'google' | 'github' | 'microsoft' | 'oauth';
@@ -93,6 +93,9 @@ interface AuthContextType {
   upgradeRole: (newRole: UserRole) => void;
 }
 
+// Only these roles can exist in the browser. 'premium', 'admin' and 'superadmin' require a server to verify.
+const clampRole = (role: UserRole | undefined): UserRole => (role === 'free' ? 'free' : 'registered');
+
 const DEFAULT_PREFERENCES: UserPreferences = {
   theme: 'system',
   language: 'en',
@@ -168,7 +171,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<UserProfile | null>(() => {
     try {
       const saved = localStorage.getItem('st_user_session_v2');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved) as UserProfile;
+        // SECURITY: a role stored in the browser can be edited by anyone, so never trust it.
+        return { ...parsed, role: clampRole(parsed.role) };
+      }
       // Default to DEMO_REGISTERED_USER so user features are immediately visible
       return DEMO_REGISTERED_USER;
     } catch {
@@ -176,12 +183,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
-  const [token, setToken] = useState<string | null>(() => {
-    if (user) {
-      return jwtEngine.encodeToken({ userId: user.id, email: user.email, role: user.role });
-    }
-    return null;
-  });
+  // SECURITY: there is no server-issued token yet. The old fake (unsigned) JWT was removed because it
+  // protected nothing. When real accounts are added (e.g. Supabase / Firebase Auth), expose the real token here.
+  const token: string | null = null;
 
   const csrfToken = csrfEngine.getToken();
 
@@ -189,10 +193,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       if (user) {
         localStorage.setItem('st_user_session_v2', JSON.stringify(user));
-        setToken(jwtEngine.encodeToken({ userId: user.id, email: user.email, role: user.role }));
       } else {
         localStorage.removeItem('st_user_session_v2');
-        setToken(null);
       }
     } catch {
       // ignore
@@ -212,7 +214,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       name: cleanName || 'Student Member',
       email: cleanEmail,
       avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(cleanName)}`,
-      role: email.includes('admin') ? 'admin' : role,
+      role: clampRole(role), // SECURITY: roles are never decided from the email text or by the browser
       provider,
       institution: 'University Student',
       createdAt: new Date().toISOString().split('T')[0],
@@ -341,9 +343,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
-  const upgradeRole = (newRole: UserRole) => {
-    if (!user) return;
-    setUser((prev) => (prev ? { ...prev, role: newRole } : null));
+  const upgradeRole = (_newRole: UserRole) => {
+    // SECURITY: paid / elevated roles must be granted by a server after a verified payment or admin action.
+    // Changing the role in the browser would let anyone give themselves Premium for free, so this is a no-op.
+    console.warn('[Auth] Role upgrades are not available until server-side accounts and billing exist.');
   };
 
   return (

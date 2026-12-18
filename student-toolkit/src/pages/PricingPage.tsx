@@ -11,8 +11,8 @@ export const PricingPage: React.FC = () => {
   const { toast } = useToast();
 
   const handleUpgrade = (role: 'premium') => {
-    upgradeRole(role);
-    toast.success('Upgraded to Student Plus Premium!', 'Enjoy 100% ad-free tools, unlimited AI usage, and saved cloud history.');
+    upgradeRole(role); // no-op until real billing exists
+    toast.info('Premium is coming soon', 'Paid plans are not available yet. All tools stay free for now.');
   };
 
   const seoPackage = seoRegistry.generatePageSEOPackage(

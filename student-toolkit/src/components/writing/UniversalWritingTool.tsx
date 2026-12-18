@@ -225,10 +225,12 @@ export const UniversalWritingTool: React.FC<UniversalWritingToolProps> = ({ spec
   const handlePrint = () => {
     const printWindow = window.open('', '_blank');
     if (!printWindow) return;
+    printWindow.opener = null; // the new tab cannot reach back into this page
+    const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     printWindow.document.write(`
       <html>
         <head>
-          <title>${spec.name} - Formatted Output</title>
+          <title>${esc(spec.name)} - Formatted Output</title>
           <style>
             body { font-family: system-ui, sans-serif; padding: 40px; line-height: 1.6; color: #1e293b; }
             h1 { font-size: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
@@ -236,13 +238,15 @@ export const UniversalWritingTool: React.FC<UniversalWritingToolProps> = ({ spec
           </style>
         </head>
         <body>
-          <h1>${spec.name} Output</h1>
-          <pre>${(transformResult.output || inputText).replace(/</g, '&lt;')}</pre>
-          <script>window.print();</script>
+          <h1>${esc(spec.name)} Output</h1>
+          <pre>${esc(transformResult.output || inputText)}</pre>
         </body>
       </html>
     `);
     printWindow.document.close();
+    // Print from this page instead of an inline <script>, which the Content-Security-Policy blocks.
+    printWindow.focus();
+    printWindow.print();
   };
 
   const handleShare = () => {

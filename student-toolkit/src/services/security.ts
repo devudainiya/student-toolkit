@@ -37,9 +37,14 @@ export function sanitizeInput(input: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#x27;')
-    .replace(/\//g, '&#x2F;')
-    .replace(/javascript:/gi, '')
-    .replace(/on\w+=/gi, '');
+    .replace(/\//g, '&#x2F;');
+}
+
+// Cryptographically secure random token (replaces Math.random, which is predictable)
+function secureRandomToken(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return 'csrf_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 // --- 2. CSRF Protection Engine ---
@@ -48,7 +53,7 @@ let memoryCsrfToken = '';
 export const csrfEngine = {
   getToken(): string {
     if (!memoryCsrfToken) {
-      memoryCsrfToken = `csrf_${Math.random().toString(36).substring(2)}_${Date.now().toString(36)}`;
+      memoryCsrfToken = secureRandomToken();
       try {
         sessionStorage.setItem('st_csrf_token', memoryCsrfToken);
       } catch {
@@ -65,7 +70,7 @@ export const csrfEngine = {
   },
 
   refreshToken(): string {
-    memoryCsrfToken = `csrf_${Math.random().toString(36).substring(2)}_${Date.now().toString(36)}`;
+    memoryCsrfToken = secureRandomToken();
     try {
       sessionStorage.setItem('st_csrf_token', memoryCsrfToken);
     } catch {
@@ -99,7 +104,7 @@ export function checkRateLimit(
   return { allowed: true, remaining: maxRequests - entry.count, resetInMs: entry.resetAt - now };
 }
 
-// --- 4. Simulated JWT & Token Engine ---
+// --- 4. DEMO ONLY: simulated JWT. NOT secure (unsigned). Never use it to protect anything. ---
 export const jwtEngine = {
   encodeToken(payload: Omit<JWTPayload, 'iat' | 'exp' | 'jti'>, expiresInSeconds: number = 3600): string {
     const iat = Math.floor(Date.now() / 1000);

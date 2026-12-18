@@ -73,6 +73,7 @@ import './modules/study/flashcard-creator';
 import './modules/study/formula-sheet-generator';
 import './modules/study/attendance-calculator';
 import './modules/study/exam-countdown';
+import './modules/study/test-generator';
 
 export { toolRegistry } from './core/ToolRegistry';
 export type { RegisteredTool } from './core/ToolRegistry';

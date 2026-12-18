@@ -24,6 +24,7 @@ import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { AiToolSpec, AiGenerationResult } from '../../engine/ai/types';
 import { providerLayer } from '../../engine/ai/ProviderLayer';
 import { promptEngine } from '../../engine/ai/PromptEngine';
+import { formatCleanHumanText, formatPdfSafeText } from '../../utils/textFormatter';
 
 interface UniversalAiToolProps {
   spec: AiToolSpec;
@@ -70,8 +71,10 @@ export const UniversalAiTool: React.FC<UniversalAiToolProps> = ({ spec }) => {
         systemInstruction: spec.systemInstruction,
       });
 
-      setResult(res);
-      setHistory((prev) => [res, ...prev.slice(0, 9)]);
+      const cleanedText = formatCleanHumanText(res.text);
+      const cleanedRes = { ...res, text: cleanedText };
+      setResult(cleanedRes);
+      setHistory((prev) => [cleanedRes, ...prev.slice(0, 9)]);
     } catch (err) {
       console.error('[AI Tool Error]', err);
     } finally {
@@ -113,7 +116,7 @@ export const UniversalAiTool: React.FC<UniversalAiToolProps> = ({ spec }) => {
       y -= 30;
 
       // Draw Lines
-      const cleanLines = result.text.replace(/[#*`]/g, '').split('\n');
+      const cleanLines = formatPdfSafeText(result.text).replace(/[#*`]/g, '').split('\n');
       for (const line of cleanLines) {
         if (y < 50) break; // page overflow guard
         if (line.trim().length > 0) {

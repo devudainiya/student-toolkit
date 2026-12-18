@@ -1,52 +1,41 @@
-const CACHE_NAME = 'student-toolkit-v1';
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-];
+// Service worker: offline fallback for pages, always fresh code and data when online.
+const CACHE_NAME = 'student-toolkit-v2';
+const OFFLINE_ASSETS = ['/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(OFFLINE_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+    )
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
+  const req = event.request;
+  const url = new URL(req.url);
 
-  // Skip cross-origin requests
-  if (url.origin !== location.origin) return;
+  if (req.method !== 'GET') return;                  // never touch POST etc.
+  if (url.origin !== location.origin) return;        // skip cross-origin
+  if (url.pathname.startsWith('/api/')) return;      // never cache API / AI / admin responses
 
-  // Stale-While-Revalidate for local assets
+  // Network-first: users always get the newest deployed version; cache is only the offline fallback.
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
-        return networkResponse;
-      }).catch(() => cachedResponse || caches.match('/'));
-
-      return cachedResponse || fetchPromise;
-    })
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
   );
 });
