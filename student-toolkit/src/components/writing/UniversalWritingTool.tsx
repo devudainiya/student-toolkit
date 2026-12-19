@@ -290,7 +290,7 @@ export const UniversalWritingTool: React.FC<UniversalWritingToolProps> = ({ spec
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt,
-          systemInstruction: 'You are an expert academic writing and formatting assistant in Student Toolkit SaaS.',
+          systemInstruction: 'You are an expert academic writing and formatting assistant in PadhakuKit SaaS.',
         }),
       });
 

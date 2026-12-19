@@ -21,7 +21,7 @@ toolRegistry.register(
     category: 'study-tools',
     iconName: 'Calculator',
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: ['Credit-Weighted', '4.0 / 10.0 Scale', 'Transcript Summary'],
     isPopular: true,

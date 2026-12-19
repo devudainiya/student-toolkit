@@ -79,7 +79,7 @@ toolRegistry.register(
     category: resumeGeneratorSpec.category,
     iconName: resumeGeneratorSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: resumeGeneratorSpec.badges,
     isPopular: true,

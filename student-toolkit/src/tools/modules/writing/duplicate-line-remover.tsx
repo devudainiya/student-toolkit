@@ -49,7 +49,7 @@ toolRegistry.register(
     category: duplicateLineRemoverSpec.category,
     iconName: duplicateLineRemoverSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: duplicateLineRemoverSpec.badges,
     estimatedTime: 'Instant',

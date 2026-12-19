@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { toolRegistry } from '../tools';
 import { CATEGORY_LIST } from '../config/categories';
@@ -24,6 +24,8 @@ import {
   Grid,
 } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
+
+const HeroScene = lazy(() => import('../components/home/HeroScene'));
 
 export const HomePage: React.FC = () => {
   const { openSearch } = useSearch();
@@ -60,15 +62,15 @@ export const HomePage: React.FC = () => {
   ];
 
   const seoMetadata = {
-    title: `Student Toolkit | 250+ Free Calculators, PDF, AI & Study Tools`,
+    title: `PadhakuKit | Free Calculators, PDF, AI & Study Tools for Students`,
     metaDescription: `All-in-one free academic toolkit for students. Instant GPA calculators, PDF tools, AI essay outliners, word counters, and flashcard creators.`,
-    keywords: `student toolkit, gpa calculator, pdf merge, ai essay outliner, word counter, flashcards, academic tools`,
+    keywords: `padhakukit, gpa calculator, pdf merge, ai essay outliner, word counter, flashcards, academic tools`,
     canonicalUrl: SITE_CONFIG.domain,
-    ogTitle: `Student Toolkit - Free Academic SaaS Suite`,
-    ogDescription: `Access 250+ free academic tools engineered for high school and college students.`,
+    ogTitle: `PadhakuKit - Free Academic SaaS Suite`,
+    ogDescription: `Free CGPA calculators, PDF tools, AI writing helpers and study planners for students.`,
     ogUrl: SITE_CONFIG.domain,
-    twitterTitle: `Student Toolkit`,
-    twitterDescription: `250+ free tools for academic success.`,
+    twitterTitle: `PadhakuKit`,
+    twitterDescription: `Free tools for students: calculators, PDF, AI and study planners.`,
     schemas: [
       {
         '@context': 'https://schema.org',
@@ -89,52 +91,47 @@ export const HomePage: React.FC = () => {
       <SEOHead metadata={seoMetadata} />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-8 pb-12 sm:pt-16 sm:pb-20 text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-            <span>Enterprise Academic Platform — 250+ Tools Architecture</span>
-          </div>
+      <section className="relative isolate overflow-hidden rounded-3xl bg-[#15123A] text-[#F7F5FF] w-[calc(100%-2rem)] max-w-7xl mx-auto">
+        {/* Fallback glow, visible even if WebGL is unavailable */}
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_40%,rgba(139,124,255,0.28),transparent_70%)]" />
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
+        {/* Keeps the text readable over the animation */}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#15123A] via-[#15123A]/80 to-[#15123A]/10 lg:via-[#15123A]/50" />
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-            Supercharge Your <span className="text-blue-600 dark:text-blue-400">Academic Workflow</span>
+        <div className="relative px-6 py-14 sm:px-12 sm:py-20 lg:py-28 max-w-2xl">
+          <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            Every tool a student needs, free and in one place.
           </h1>
-
-          <p className="mt-4 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Instant, free access to college GPA planners, client-side PDF utilities, Gemini AI essay assistants, word analyzers, and study flashcards.
+          <p className="mt-5 text-base sm:text-lg text-[#D8D3F5] max-w-xl leading-relaxed">
+            CGPA calculators, PDF and image tools, AI writing helpers and study planners. Nothing to install, no sign-up.
           </p>
 
-          {/* Large Hero Search Launcher */}
-          <div className="mt-8 max-w-2xl mx-auto">
-            <button
-              onClick={openSearch}
-              className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 rounded-2xl p-4 shadow-lg hover:shadow-xl transition flex items-center justify-between text-slate-400 text-sm sm:text-base group"
-            >
-              <span className="flex items-center gap-3">
-                <Search className="w-5 h-5 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform" />
-                <span>Search 250+ student tools (e.g. "GPA", "PDF", "AI")...</span>
-              </span>
-              <kbd className="hidden sm:inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                Cmd + K
-              </kbd>
-            </button>
-          </div>
+          <button
+            onClick={openSearch}
+            aria-label={`Search all ${allTools.length} tools`}
+            className="mt-8 w-full max-w-xl flex items-center justify-between gap-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/25 hover:border-[#FFC42E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC42E] px-4 py-4 text-left text-sm sm:text-base text-[#D8D3F5] transition"
+          >
+            <span className="flex items-center gap-3 min-w-0">
+              <Search className="w-5 h-5 shrink-0 text-[#FFC42E]" />
+              <span className="truncate">Search {allTools.length} tools: CGPA, merge PDF, essay outline</span>
+            </span>
+            <kbd className="hidden sm:inline-flex shrink-0 text-xs font-mono px-2 py-1 rounded-md bg-white/10 border border-white/20">Ctrl K</kbd>
+          </button>
 
-          {/* Quick Metrics Bar */}
-          <div className="mt-10 grid grid-cols-3 max-w-lg mx-auto gap-4 text-center">
-            <div>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100">250+</div>
-              <div className="text-[11px] font-medium text-slate-500">Indexed Tools</div>
-            </div>
-            <div className="border-x border-slate-200 dark:border-slate-800">
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100">100%</div>
-              <div className="text-[11px] font-medium text-slate-500">Free &amp; Private</div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100">45k+</div>
-              <div className="text-[11px] font-medium text-slate-500">Active Students</div>
-            </div>
-          </div>
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Browse tools by category">
+            {CATEGORY_LIST.slice(0, 5).map((cat) => (
+              <li key={cat.id}>
+                <Link
+                  to={`/${cat.slug}`}
+                  className="inline-flex items-center min-h-11 px-4 rounded-full border border-white/25 text-sm hover:bg-[#FFC42E] hover:text-[#15123A] hover:border-[#FFC42E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC42E] transition"
+                >
+                  {cat.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -344,11 +341,11 @@ export const HomePage: React.FC = () => {
       {/* Global FAQ Section */}
       <section className="max-w-7xl mx-auto px-4">
         <FAQSection
-          title="Student Toolkit FAQ"
+          title="PadhakuKit FAQ"
           items={[
             {
               question: 'Are all 250+ tools completely free?',
-              answer: 'Yes! Student Toolkit provides 100% free access to all academic calculators, PDF utilities, AI generators, and study tools without mandatory signups.',
+              answer: 'Yes! PadhakuKit provides 100% free access to all academic calculators, PDF utilities, AI generators, and study tools without mandatory signups.',
             },
             {
               question: 'Are my PDF files and data uploaded to external servers?',

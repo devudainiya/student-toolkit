@@ -31,7 +31,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ onClose }) => {
         {/* Left Column: Category Navigation Tabs */}
         <div className="col-span-12 md:col-span-3 border-r border-slate-100 dark:border-slate-800 pr-4 space-y-1">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 mb-2 flex items-center justify-between">
-            <span>Categories (250+ Tools)</span>
+            <span>Categories</span>
             <span className="font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-500">
               5 Suite Hubs
             </span>

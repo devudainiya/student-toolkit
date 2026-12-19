@@ -1,6 +1,8 @@
 {
-  "name": "Student Toolkit",
-  "description": "Enterprise-grade SaaS foundation for 250+ student productivity tools including Calculators, PDF tools, AI tools, Writing tools, and Study tools.",
+  "name": "PadhakuKit",
+  "description": "Free study tools for students: CGPA and GPA calculators, PDF and image tools, AI writing helpers and study planners.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

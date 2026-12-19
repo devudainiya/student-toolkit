@@ -21,7 +21,7 @@ toolRegistry.register(
     category: 'study-tools',
     iconName: 'Calendar',
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: ['Study Blocks', 'Printable Schedule'],
     isPopular: true,

@@ -45,7 +45,7 @@ export class SEORegistryEngine {
       ...(toolConfig.tags || []),
       toolConfig.name,
       toolConfig.category,
-      'student toolkit',
+      'padhakukit',
       'free online tool',
     ];
     const keywords = Array.from(new Set(rawKeywords)).join(', ');
@@ -171,7 +171,7 @@ export class SEORegistryEngine {
     return {
       title,
       metaDescription,
-      keywords: article.tags?.join(', ') || 'blog, article, student toolkit',
+      keywords: article.tags?.join(', ') || 'blog, article, padhakukit',
       canonicalUrl,
       ogTitle: title,
       ogDescription: metaDescription,
@@ -203,7 +203,7 @@ export class SEORegistryEngine {
     return {
       title: `${title} | ${SITE_CONFIG.siteName}`,
       metaDescription: description,
-      keywords: 'student toolkit, free online tools',
+      keywords: 'padhakukit, free online tools',
       canonicalUrl,
       ogTitle: title,
       ogDescription: description,

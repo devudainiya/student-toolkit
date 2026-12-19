@@ -15,7 +15,7 @@ export class BestToolsRegistryEngine {
         {
           rank: 1,
           toolId: 'cgpa-calculator',
-          customTitle: 'Student Toolkit CGPA Calculator',
+          customTitle: 'PadhakuKit CGPA Calculator',
           highlightBadge: '#1 Rated Overall',
           verdictSummary: 'The undisputed top choice. Features instant real-time credit weighting, custom letter grade scale configuration, and printable PDF transcript summary generation.',
           pros: [
@@ -68,7 +68,7 @@ export class BestToolsRegistryEngine {
       faqs: [
         {
           question: 'Are these AI tools free for students?',
-          answer: 'Yes! Student Toolkit provides generous free daily AI usage powered by server-side Gemini models.',
+          answer: 'Yes! PadhakuKit provides generous free daily AI usage powered by server-side Gemini models.',
         },
       ],
     },

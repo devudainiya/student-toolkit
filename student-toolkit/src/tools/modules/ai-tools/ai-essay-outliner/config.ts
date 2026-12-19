@@ -8,7 +8,7 @@ export const aiEssayOutlinerConfig: ToolConfig = {
   category: 'ai-tools',
   iconName: 'Sparkles',
   version: '1.0.0',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   status: 'active',
   isPopular: true,
   isTrending: true,
@@ -31,7 +31,7 @@ export const aiEssayOutlinerConfig: ToolConfig = {
     faqItems: [
       {
         question: 'Is the AI generated essay outline free to use?',
-        answer: 'Yes! Student Toolkit provides full access to the AI Essay Outliner powered by server-side Gemini 3.6 Flash.'
+        answer: 'Yes! PadhakuKit provides full access to the AI Essay Outliner powered by server-side Gemini 3.6 Flash.'
       }
     ]
   }

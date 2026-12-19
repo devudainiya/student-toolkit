@@ -141,7 +141,7 @@ export function generateRssFeed(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Student Toolkit - Study & Productive Academic Blog</title>
+    <title>PadhakuKit - Study & Productive Academic Blog</title>
     <link>${domain}/blog</link>
     <description>In-depth academic guides, AI study tips, PDF tutorials, and student productivity software updates.</description>
     <language>en-us</language>

@@ -90,7 +90,7 @@ export const SearchModal: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 250+ student tools (e.g. GPA, word counter, essay outline, PDF)..."
+            placeholder="Search student tools (e.g. GPA, word counter, essay outline, PDF)..."
             autoFocus
             className="w-full text-base bg-transparent border-none focus:outline-none text-slate-900 dark:text-slate-100 placeholder:text-slate-400 font-medium"
           />
@@ -242,7 +242,7 @@ export const SearchModal: React.FC = () => {
             </span>
           </div>
           <span className="font-mono text-[10px] text-blue-600 dark:text-blue-400 font-bold">
-            250+ Indexed Tools
+            Indexed Tools
           </span>
         </div>
 

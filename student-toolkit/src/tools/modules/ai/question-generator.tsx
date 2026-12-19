@@ -69,7 +69,7 @@ toolRegistry.register(
     category: questionGeneratorSpec.category,
     iconName: questionGeneratorSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: questionGeneratorSpec.badges,
     estimatedTime: '3 sec',

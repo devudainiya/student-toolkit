@@ -9,7 +9,7 @@ export const toolConfig: ToolConfig = {
   difficulty: 'Intermediate',
   iconName: 'Calculator',
   version: '1.0.0',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   publishDate: '2026-08-04',
   updatedDate: '2026-08-04',
   status: 'active',

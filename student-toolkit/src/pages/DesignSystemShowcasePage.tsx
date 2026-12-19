@@ -156,7 +156,7 @@ export const DesignSystemShowcasePage: React.FC = () => {
               <div className="space-y-2">
                 <CaptionText>Lead Paragraph & Body Text</CaptionText>
                 <LeadText>
-                  Student Toolkit delivers instant calculations, PDF manipulations, and Gemini AI synthesis.
+                  PadhakuKit delivers instant calculations, PDF manipulations, and Gemini AI synthesis.
                 </LeadText>
                 <BodyText>
                   Designed with strict WCAG AA contrast standards and fluid responsive typography.

@@ -19,7 +19,7 @@ export const CategoryRibbon: React.FC = () => {
           }`}
         >
           <Grid className="w-3.5 h-3.5" />
-          <span>All 250+ Tools</span>
+          <span>All Tools</span>
         </Link>
 
         {CATEGORY_LIST.map((cat) => {

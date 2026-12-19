@@ -25,7 +25,7 @@ export const DeveloperPage: React.FC = () => {
       JSON.stringify(
         {
           status: 200,
-          message: 'Student Toolkit API Endpoint Active',
+          message: 'PadhakuKit API Endpoint Active',
           timestamp: new Date().toISOString(),
           data: {
             calculatedCgpa: 3.85,
@@ -42,7 +42,7 @@ export const DeveloperPage: React.FC = () => {
   };
 
   const seoPackage = seoRegistry.generatePageSEOPackage(
-    'Developer API Access & Webhooks - Student Toolkit SaaS',
+    'Developer API Access & Webhooks - PadhakuKit SaaS',
     'Programmatic API access to college GPA calculations, PDF text extraction, and Gemini 3.6 Flash AI essay helpers for developers and student projects.',
     '/developer'
   );
@@ -58,7 +58,7 @@ export const DeveloperPage: React.FC = () => {
           <Code className="w-4 h-4" /> Programmatic Developer API
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-          Student Toolkit API & Webhooks
+          PadhakuKit API & Webhooks
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
           Integrate student GPA calculation algorithms, PDF text parsing, and Gemini 3.6 Flash AI endpoints directly into your campus apps and research tools.

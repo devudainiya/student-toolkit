@@ -30,7 +30,7 @@ export const CategoryPage: React.FC = () => {
   const IconComp = (LucideIcons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[category.iconName] || LucideIcons.Folder;
 
   const seoMetadata = {
-    title: `${category.name} | Student Toolkit Free Academic Suite`,
+    title: `${category.name} | PadhakuKit Free Academic Suite`,
     metaDescription: category.description,
     keywords: category.popularKeywords.join(', '),
     canonicalUrl: `${SITE_CONFIG.domain}/${category.slug}`,

@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <span className="font-extrabold text-lg text-slate-900 dark:text-white tracking-tight block leading-none">
-                Student<span className="text-blue-600 dark:text-blue-400">Toolkit</span>
+                Padhaku<span className="text-blue-600 dark:text-blue-400">Kit</span>
               </span>
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mt-0.5">
                 Enterprise SaaS Engine
@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
           </Link>
 
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            The all-in-one student productivity suite featuring 250+ GPA calculators, PDF processing utilities, study assistants, and AI academic writers.
+            The all-in-one student productivity suite featuring GPA calculators, PDF processing utilities, study assistants, and AI academic writers.
           </p>
 
           <div className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 shadow-xs">
@@ -236,7 +236,7 @@ export const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           
           <div className="flex items-center gap-2">
-            <span>&copy; {new Date().getFullYear()} StudentToolkit SaaS Platform. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} PadhakuKit. All rights reserved.</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-6">

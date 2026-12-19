@@ -8,7 +8,7 @@ export const gpaCalculatorConfig: ToolConfig = {
   category: 'calculators',
   iconName: 'Calculator',
   version: '1.2.0',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   status: 'active',
   isPopular: true,
   isTrending: true,

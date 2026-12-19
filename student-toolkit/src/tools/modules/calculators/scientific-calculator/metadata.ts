@@ -2,13 +2,13 @@ import { ToolMetadata } from '../../../../types';
 import { SITE_CONFIG } from '../../../../config/siteConfig';
 
 export const toolMetadata: ToolMetadata = {
-  title: 'Free Scientific & Function Calculator | Student Toolkit',
+  title: 'Free Scientific & Function Calculator | PadhakuKit',
   slug: 'scientific-calculator',
   description: 'Instant, precise scientific calculator supporting trigonometry, logs, exponents, and expression history.',
   keywords: ['scientific calculator', 'math tool', 'college math', 'trig calculator', 'physics solver'],
   category: 'calculators',
   difficulty: 'Intermediate',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   publishDate: '2026-08-04',
   updatedDate: '2026-08-04',
   canonicalUrl: `${SITE_CONFIG.domain}/calculators/scientific-calculator`,

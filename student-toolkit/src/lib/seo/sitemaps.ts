@@ -153,8 +153,8 @@ ${itemsXml}
 export function generateNewsSitemapXML(): string {
   const sampleNews: NewsArticleSEO[] = [
     {
-      title: 'Student Toolkit Launches 2026 High-Performance Technical SEO Engine for 250+ Pages',
-      publicationName: 'Student Toolkit Press',
+      title: 'PadhakuKit Launches 2026 High-Performance Technical SEO Engine for 250+ Pages',
+      publicationName: 'PadhakuKit Press',
       publicationLanguage: 'en',
       publicationDate: new Date().toISOString(),
       keywords: ['SEO', 'EdTech', 'Student Calculators', 'Gemini AI'],

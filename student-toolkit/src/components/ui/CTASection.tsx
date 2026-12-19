@@ -11,8 +11,8 @@ export interface CTAProps {
 
 export const CTASection: React.FC<CTAProps> = ({
   title = 'Ready to Supercharge Your Academic Output?',
-  description = 'Join thousands of students who complete assignments 3x faster with Student Toolkit.',
-  buttonText = 'Explore All 250+ Tools',
+  description = 'Join thousands of students who complete assignments 3x faster with PadhakuKit.',
+  buttonText = 'Explore All Tools',
   onButtonClick,
 }) => {
   return (

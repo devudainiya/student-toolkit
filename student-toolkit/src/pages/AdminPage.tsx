@@ -97,7 +97,7 @@ export const AdminPage: React.FC = () => {
   // Sample CRUD State for Blog Posts
   const [blogList, setBlogList] = useState([
     { id: 'b-1', title: 'Top 10 Exam Revision Strategies for STEM Students', author: 'Dr. Aris Thorne', category: 'Study Tips', status: 'Published', date: '2026-08-01' },
-    { id: 'b-2', title: 'How to Calculate College CGPA with Weighted Credits', author: 'Student Toolkit Team', category: 'Calculators', status: 'Published', date: '2026-07-28' },
+    { id: 'b-2', title: 'How to Calculate College CGPA with Weighted Credits', author: 'PadhakuKit Team', category: 'Calculators', status: 'Published', date: '2026-07-28' },
     { id: 'b-3', title: 'Mastering AI Assisted Academic Writing', author: 'Elena Rostova', category: 'AI Tools', status: 'Draft', date: '2026-08-05' },
   ]);
 
@@ -190,7 +190,7 @@ export const AdminPage: React.FC = () => {
           <div className="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-widest mb-1">
             <Shield className="w-4 h-4" /> Enterprise SaaS Control Room
           </div>
-          <h1 className="text-2xl font-black tracking-tight">Student Toolkit Admin Console</h1>
+          <h1 className="text-2xl font-black tracking-tight">PadhakuKit Admin Console</h1>
           <p className="text-xs text-slate-400 mt-0.5">Full CRUD Architecture across 16 Core Engine Modules</p>
         </div>
 
@@ -391,7 +391,7 @@ export const AdminPage: React.FC = () => {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Global Meta Title Template</label>
                   <input
                     type="text"
-                    defaultValue="{ToolName} - Free Online Student Utility | Student Toolkit"
+                    defaultValue="{ToolName} - Free Online Student Utility | PadhakuKit"
                     className="w-full px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
                   />
                 </div>
@@ -399,7 +399,7 @@ export const AdminPage: React.FC = () => {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">JSON-LD WebSite Schema</label>
                   <textarea
                     rows={4}
-                    defaultValue={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Student Toolkit', url: 'https://studenttoolkit.org' }, null, 2)}
+                    defaultValue={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'PadhakuKit', url: 'https://studenttoolkit.org' }, null, 2)}
                     className="w-full px-3.5 py-2 text-xs font-mono rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
                   />
                 </div>

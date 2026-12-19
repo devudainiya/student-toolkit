@@ -8,7 +8,7 @@ export const wordCounterConfig: ToolConfig = {
   category: 'writing-tools',
   iconName: 'PenTool',
   version: '1.0.0',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   status: 'active',
   isPopular: true,
   isTrending: true,

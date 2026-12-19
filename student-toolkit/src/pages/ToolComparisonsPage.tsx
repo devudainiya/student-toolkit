@@ -29,7 +29,7 @@ export const ToolComparisonsPage: React.FC = () => {
           Tool Comparison Engine
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-          Side-by-side technical benchmarks, feature matrices, and practical usage verdicts comparing Student Toolkit software modules.
+          Side-by-side technical benchmarks, feature matrices, and practical usage verdicts comparing PadhakuKit software modules.
         </p>
       </div>
 

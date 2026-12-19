@@ -41,7 +41,7 @@ toolRegistry.register(
     category: removeExtraSpacesSpec.category,
     iconName: removeExtraSpacesSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: removeExtraSpacesSpec.badges,
     estimatedTime: 'Instant',

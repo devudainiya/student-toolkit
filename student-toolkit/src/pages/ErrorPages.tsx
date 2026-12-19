@@ -68,7 +68,7 @@ export const MaintenancePage: React.FC = () => {
       <div className="space-y-2">
         <h1 className="text-4xl font-extrabold text-slate-900 dark:text-slate-100">Scheduled Maintenance</h1>
         <p className="text-sm text-slate-500 max-w-md mx-auto">
-          Student Toolkit is currently deploying performance upgrades to support 250+ new tools. Please check back shortly!
+          PadhakuKit is currently deploying performance upgrades to support 250+ new tools. Please check back shortly!
         </p>
       </div>
     </div>

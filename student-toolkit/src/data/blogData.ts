@@ -193,7 +193,7 @@ For the highest OCR accuracy rate (98%+):
 
 ## 3. Step 2: Extract Text with Web OCR
 
-Using Student Toolkit’s **PDF Utility Hub**:
+Using PadhakuKit’s **PDF Utility Hub**:
 1. Drag and drop your scanned PDF or multi-page file into the OCR processing zone.
 2. Select your document's primary language (e.g. English, Spanish, French).
 3. Click **Process OCR** — all processing executes in real-time.
@@ -250,7 +250,7 @@ Once extracted, paste the raw text into our **Word Counter & Text Analyzer** to 
 
 To determine whether AI outlining tools genuinely improve student output or merely generate superficial filler, we conducted an empirical test with 50 university undergraduates across Humanities, STEM, and Social Sciences.
 
-Half the cohort constructed paper outlines manually using traditional note cards, while the other half utilized **Student Toolkit’s AI Essay Outliner**.
+Half the cohort constructed paper outlines manually using traditional note cards, while the other half utilized **PadhakuKit’s AI Essay Outliner**.
 
 ---
 
@@ -588,7 +588,7 @@ export const sampleToolCollections: ToolCollection[] = [
     seo: {
       title: 'College Freshman Academic Survival Suite: Essential Free Apps',
       metaDescription: 'Top free study and productivity tools for first-year college freshmen. GPA calculation, AI essay outlining, word counter & PDF editor.',
-      keywords: ['college freshman apps', 'freshman study guide', 'first year student toolkit', 'gpa calculation app'],
+      keywords: ['college freshman apps', 'freshman study guide', 'first year padhakukit', 'gpa calculation app'],
       canonicalUrl: 'https://student-toolkit.dev/collections/freshman-survival-suite',
     },
   },

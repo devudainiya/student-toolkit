@@ -1,9 +1,9 @@
 import { SiteSettings, AdminFeatureToggle, AdUnitConfig } from '../types/index.ts';
 
 export const SITE_CONFIG: SiteSettings = {
-  siteName: 'Student Toolkit',
+  siteName: 'PadhakuKit',
   domain: 'https://studenttoolkit.app',
-  titleSuffix: ' | Student Toolkit SaaS',
+  titleSuffix: ' | PadhakuKit SaaS',
   maintenanceMode: false,
   enableAds: true,
   enableAiFeatures: true,

@@ -50,7 +50,7 @@ export const SEOScoreWidget: React.FC<SEOScoreWidgetProps> = ({ tools }) => {
   const ogImageDataUrl = generateOGImageDataUrl({
     title: selectedTool.name,
     category: category ? category.name : selectedTool.category,
-    badge: 'STUDENT TOOLKIT 2026',
+    badge: 'PADHAKUKIT 2026',
     description: selectedTool.shortDescription,
     stats: '4.9 ★ Rating • 100% Free',
   });

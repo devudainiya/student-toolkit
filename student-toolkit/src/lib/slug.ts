@@ -1,5 +1,5 @@
 /**
- * Slug Generator & URL Convention utilities for Student Toolkit SEO Architecture
+ * Slug Generator & URL Convention utilities for PadhakuKit SEO Architecture
  */
 
 export function slugify(text: string): string {

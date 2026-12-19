@@ -8,7 +8,7 @@ export const pdfUtilityHubConfig: ToolConfig = {
   category: 'pdf-tools',
   iconName: 'FileText',
   version: '1.0.0',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   status: 'active',
   isPopular: true,
   isTrending: true,

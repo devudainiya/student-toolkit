@@ -122,7 +122,7 @@ export const AlternativesPage: React.FC = () => {
           Free Software Alternatives for Students
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-          In-depth head-to-head comparisons of free Student Toolkit alternatives to expensive paywalled software subscriptions.
+          In-depth head-to-head comparisons of free PadhakuKit alternatives to expensive paywalled software subscriptions.
         </p>
       </div>
 

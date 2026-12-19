@@ -74,7 +74,7 @@ export function createCalculatorTool(
     difficulty: 'Beginner',
     iconName: def.iconName || 'Calculator',
     version: def.version || '1.0.0',
-    author: def.author || 'Student Toolkit Academic Team',
+    author: def.author || 'PadhakuKit Academic Team',
     publishDate: '2026-08-04',
     updatedDate: '2026-08-04',
     status: 'active',

@@ -21,7 +21,7 @@ toolRegistry.register(
     category: 'study-tools',
     iconName: 'Timer',
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: ['25/5 Intervals', 'Audio Chime', 'Cycle Counter'],
     isPopular: true,

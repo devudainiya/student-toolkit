@@ -45,7 +45,7 @@ export class TopicClusterEngine {
   public getClusterForCategory(categorySlug: string): TopicCluster | null {
     const clusterKey = `${categorySlug}-cluster`;
     const meta = this.clusters[clusterKey] || {
-      name: `${categorySlug.toUpperCase()} Student Toolkit Cluster`,
+      name: `${categorySlug.toUpperCase()} PadhakuKit Cluster`,
       description: `Structured topic cluster for ${categorySlug} tools, guides, and academic resources.`,
       pillarPageUrl: `/category/${categorySlug}`,
       keywords: [categorySlug, 'student tools', 'study guides'],

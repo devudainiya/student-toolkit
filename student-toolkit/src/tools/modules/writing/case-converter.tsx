@@ -58,7 +58,7 @@ toolRegistry.register(
     category: caseConverterSpec.category,
     iconName: caseConverterSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: caseConverterSpec.badges,
     isPopular: true,

@@ -23,7 +23,7 @@ toolRegistry.register(
     category: 'image-tools',
     iconName: 'Image',
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: ['Batch Support', '100% Private', 'No Limits'],
     isPopular: true,

@@ -42,7 +42,7 @@ toolRegistry.register(
     category: paragraphCounterSpec.category,
     iconName: paragraphCounterSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: paragraphCounterSpec.badges,
     estimatedTime: 'Instant',

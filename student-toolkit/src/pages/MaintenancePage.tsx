@@ -15,7 +15,7 @@ export const MaintenancePage: React.FC = () => {
             <Clock className="w-3.5 h-3.5" /> Scheduled System Upgrade
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight">
-            StudentToolkit Maintenance Mode
+            PadhakuKit Maintenance Mode
           </h1>
           <p className="text-xs text-slate-400 leading-relaxed max-w-md mx-auto">
             We are performing essential database indexing and adding 50+ new programmatic tools. We expect to be back online in under 15 minutes.

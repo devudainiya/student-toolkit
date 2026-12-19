@@ -41,7 +41,7 @@ toolRegistry.register(
     category: characterCounterSpec.category,
     iconName: characterCounterSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: characterCounterSpec.badges,
     estimatedTime: 'Instant',

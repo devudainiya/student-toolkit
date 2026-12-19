@@ -70,7 +70,7 @@ toolRegistry.register(
     category: studyNotesSpec.category,
     iconName: studyNotesSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: studyNotesSpec.badges,
     isPopular: true,

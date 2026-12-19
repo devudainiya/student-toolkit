@@ -5,7 +5,7 @@ export class AlternativesRegistryEngine {
     {
       id: 'alt-grammarly',
       toolSlug: 'grammarly-alternative-ai-outliner',
-      toolName: 'Student Toolkit AI Essay & Grammar Suite',
+      toolName: 'PadhakuKit AI Essay & Grammar Suite',
       originalToolName: 'Grammarly Premium',
       isFree: true,
       rating: 4.9,
@@ -23,7 +23,7 @@ export class AlternativesRegistryEngine {
       cons: [
         'Requires manual copy-pasting for browser extensions',
       ],
-      verdict: 'Student Toolkit is the best free alternative to Grammarly Premium for students who need AI essay structuring and word analysis without recurring software fees.',
+      verdict: 'PadhakuKit is the best free alternative to Grammarly Premium for students who need AI essay structuring and word analysis without recurring software fees.',
       comparisonPoints: [
         { metric: 'Monthly Cost', targetValue: 'FREE ($0)', competitorValue: '$12/month' },
         { metric: 'AI Essay Outlining', targetValue: 'Included', competitorValue: 'Limited in Free Tier' },
@@ -33,7 +33,7 @@ export class AlternativesRegistryEngine {
     {
       id: 'alt-chegg',
       toolSlug: 'chegg-alternative-gpa-calculator',
-      toolName: 'Student Toolkit Academic Calculator Suite',
+      toolName: 'PadhakuKit Academic Calculator Suite',
       originalToolName: 'Chegg Study & Grade Tools',
       isFree: true,
       rating: 4.8,
@@ -49,7 +49,7 @@ export class AlternativesRegistryEngine {
       cons: [
         'Focuses on grade analytics rather than textbook answers',
       ],
-      verdict: 'If you want clean, un-blurred academic calculators without Chegg subscription paywalls, Student Toolkit provides a superior free experience.',
+      verdict: 'If you want clean, un-blurred academic calculators without Chegg subscription paywalls, PadhakuKit provides a superior free experience.',
       comparisonPoints: [
         { metric: 'Cost', targetValue: 'FREE ($0)', competitorValue: '$19.95/month' },
         { metric: 'User Interface', targetValue: 'Ad-Light / Clean', competitorValue: 'Paywalled Blurs' },

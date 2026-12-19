@@ -44,7 +44,7 @@ export const WatermarkPanel: React.FC<WatermarkPanelProps> = ({ options, onChang
               type="text"
               value={options.text || ''}
               onChange={(e) => onChange({ ...options, text: e.target.value })}
-              placeholder="e.g. Confidential / © Student Toolkit"
+              placeholder="e.g. Confidential / © PadhakuKit"
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
             />
           </div>

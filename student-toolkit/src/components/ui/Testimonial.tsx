@@ -17,7 +17,7 @@ export const Testimonial: React.FC<{ items?: TestimonialItem[] }> = ({
   items = [
     {
       id: 't1',
-      quote: 'Student Toolkit saved me during midterms. The College GPA Calculator and AI Essay Outliner kept my grades top-notch.',
+      quote: 'PadhakuKit saved me during midterms. The College GPA Calculator and AI Essay Outliner kept my grades top-notch.',
       name: 'Sophia Chen',
       role: 'Computer Science Major',
       school: 'Stanford University',
@@ -25,7 +25,7 @@ export const Testimonial: React.FC<{ items?: TestimonialItem[] }> = ({
     },
     {
       id: 't2',
-      quote: 'The PDF merger and compression tools are instant and fast. Having 250+ tools in one clean interface is incredible.',
+      quote: 'The PDF merger and compression tools are instant and fast. Having tools in one clean interface is incredible.',
       name: 'Marcus Vance',
       role: 'Pre-Med Student',
       school: 'Harvard University',
@@ -45,7 +45,7 @@ export const Testimonial: React.FC<{ items?: TestimonialItem[] }> = ({
     <section className="py-12 space-y-10">
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <Heading2>Loved by Students Nationwide</Heading2>
-        <LeadText>See what students from top universities are saying about Student Toolkit.</LeadText>
+        <LeadText>See what students from top universities are saying about PadhakuKit.</LeadText>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

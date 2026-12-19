@@ -14,7 +14,7 @@ export const SearchPage: React.FC = () => {
   const results = toolRegistry.searchTools(query, category);
 
   const seoMetadata = {
-    title: `Search Student Tools | Student Toolkit`,
+    title: `Search Student Tools | PadhakuKit`,
     metaDescription: `Search 250+ academic tools including GPA calculators, word counters, essay outliners, and study flashcards.`,
     keywords: `search student tools, gpa calculator search, essay tool search`,
     canonicalUrl: `https://studenttoolkit.app/search`,

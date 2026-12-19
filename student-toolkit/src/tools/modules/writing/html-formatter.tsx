@@ -41,7 +41,7 @@ toolRegistry.register(
     category: htmlFormatterSpec.category,
     iconName: htmlFormatterSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: htmlFormatterSpec.badges,
     estimatedTime: 'Instant',

@@ -23,7 +23,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
     >
       <div>
         {/* Top Badges */}
-        <div className="flex items-center justify-between mb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
             <IconComponent className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
             {category ? category.name : config.category}

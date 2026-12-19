@@ -6,8 +6,8 @@ import { Calendar, CheckCircle2, Sparkles, Zap, Shield, Globe, Cpu, Users, Layer
 
 export const RoadmapPage: React.FC = () => {
   const seoPackage = seoRegistry.generatePageSEOPackage(
-    '12-Month Enterprise Expansion Roadmap (1M+ MAU Plan) - Student Toolkit',
-    'Strategic 12-month product & engineering roadmap for expanding Student Toolkit to 1 million monthly active university students with enterprise AI, LMS integrations, and multi-region edge scale.',
+    '12-Month Enterprise Expansion Roadmap (1M+ MAU Plan) - PadhakuKit',
+    'Strategic 12-month product & engineering roadmap for expanding PadhakuKit to 1 million monthly active university students with enterprise AI, LMS integrations, and multi-region edge scale.',
     '/roadmap'
   );
 

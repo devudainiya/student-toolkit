@@ -74,7 +74,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               <Sparkles className="w-4 h-4 text-amber-400" /> Enterprise Suite
             </div>
             <p className="text-[11px] text-blue-100 leading-relaxed">
-              Managing 250+ tools, automatic SEO indexing, and real-time client calculations.
+              Managing tools, automatic SEO indexing, and real-time client calculations.
             </p>
           </div>
         </aside>

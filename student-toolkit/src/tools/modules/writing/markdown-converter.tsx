@@ -13,7 +13,7 @@ export const markdownConverterSpec: WritingToolSpec = {
   iconName: 'FileCode',
   badges: ['MD to HTML', 'Live Preview'],
   mode: 'markdown-converter',
-  defaultText: "# Research Report\n\n## Abstract\n- **Objective:** Evaluate AI in higher education.\n- **Method:** Qualitative surveys.\n\n```python\nprint('Hello Student Toolkit')\n```",
+  defaultText: "# Research Report\n\n## Abstract\n- **Objective:** Evaluate AI in higher education.\n- **Method:** Qualitative surveys.\n\n```python\nprint('Hello PadhakuKit')\n```",
   seoKeywords: ['markdown converter', 'markdown to html', 'md editor', 'markdown previewer'],
   faqs: [
     {
@@ -41,7 +41,7 @@ toolRegistry.register(
     category: markdownConverterSpec.category,
     iconName: markdownConverterSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: markdownConverterSpec.badges,
     estimatedTime: 'Instant',

@@ -82,7 +82,7 @@ export class ProviderLayer {
     return `### Academic Synthesis Report: ${topic}
 
 #### 1. Executive Summary & Overview
-This output was generated using the **Student Toolkit Intelligent Synthesis Engine**. Below is a comprehensive breakdown tailored for study, revision, and academic productivity.
+This output was generated using the **PadhakuKit Intelligent Synthesis Engine**. Below is a comprehensive breakdown tailored for study, revision, and academic productivity.
 
 - **Primary Subject**: ${topic}
 - **Analysis Focus**: Structural rigor, clarity, and key concept highlights.

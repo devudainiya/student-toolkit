@@ -8,7 +8,7 @@ export const flashcardMakerConfig: ToolConfig = {
   category: 'study-tools',
   iconName: 'GraduationCap',
   version: '1.1.0',
-  author: 'Student Toolkit Team',
+  author: 'PadhakuKit Team',
   status: 'active',
   isPopular: true,
   isTrending: true,
@@ -21,7 +21,7 @@ export const flashcardMakerConfig: ToolConfig = {
   ],
   tags: ['flashcards', 'study deck', 'quiz', 'memorization', 'spaced repetition'],
   seo: {
-    title: 'Free Interactive Flashcard Maker & Study Deck | Student Toolkit',
+    title: 'Free Interactive Flashcard Maker & Study Deck | PadhakuKit',
     metaDescription: 'Create digital study flashcards online. Flip cards, test your memory, track score, and export decks for exams.',
     keywords: ['flashcard maker', 'online flashcards', 'study flashcards', 'quiz deck maker', 'spaced repetition flashcards'],
     applicationCategory: 'EducationalApplication',

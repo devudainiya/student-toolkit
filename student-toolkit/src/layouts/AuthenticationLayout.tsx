@@ -26,7 +26,7 @@ export const AuthenticationLayout: React.FC<AuthenticationLayoutProps> = ({
             <GraduationCap className="w-5 h-5" />
           </div>
           <span className="font-extrabold text-lg tracking-tight">
-            Student<span className="text-blue-400">Toolkit</span>
+            Padhaku<span className="text-blue-400">Kit</span>
           </span>
         </Link>
 
@@ -57,7 +57,7 @@ export const AuthenticationLayout: React.FC<AuthenticationLayoutProps> = ({
 
       {/* Footer Copyright */}
       <footer className="p-6 text-center text-xs text-slate-500 z-10">
-        &copy; {new Date().getFullYear()} StudentToolkit SaaS Platform. All rights reserved.
+        &copy; {new Date().getFullYear()} PadhakuKit. All rights reserved.
       </footer>
     </div>
   );

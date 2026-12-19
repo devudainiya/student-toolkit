@@ -34,7 +34,7 @@ const DEFAULT_TIERS: PricingTier[] = [
     isPopular: true,
     description: 'Unlimited AI study synthesis, priority processing, and export options.',
     features: [
-      'All 250+ Tools Unlocked',
+      'All Tools Unlocked',
       'Unlimited AI Flashcards & Summaries',
       'PDF Merge, Compress & OCR',
       'Cloud Sync Across Devices',

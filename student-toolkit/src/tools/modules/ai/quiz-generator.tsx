@@ -85,7 +85,7 @@ toolRegistry.register(
     category: quizGeneratorSpec.category,
     iconName: quizGeneratorSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: quizGeneratorSpec.badges,
     isPopular: true,

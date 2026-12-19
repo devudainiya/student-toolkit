@@ -11,7 +11,7 @@ export function generateWebSiteSchema() {
     '@id': `${SITE_CONFIG.domain}/#website`,
     name: SITE_CONFIG.siteName,
     url: SITE_CONFIG.domain,
-    description: 'All-in-one student toolkit for GPA calculation, PDF conversion, AI essay outlining, and study tools.',
+    description: 'All-in-one padhakukit for GPA calculation, PDF conversion, AI essay outlining, and study tools.',
     publisher: {
       '@id': `${SITE_CONFIG.domain}/#organization`,
     },

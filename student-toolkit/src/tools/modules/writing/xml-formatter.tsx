@@ -53,7 +53,7 @@ toolRegistry.register(
     category: xmlFormatterSpec.category,
     iconName: xmlFormatterSpec.iconName,
     version: '2.0.0',
-    author: 'Student Toolkit Team',
+    author: 'PadhakuKit Team',
     status: 'active',
     badges: xmlFormatterSpec.badges,
     estimatedTime: 'Instant',

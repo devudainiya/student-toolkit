@@ -13,10 +13,10 @@ export interface OGImageParams {
  * Perfectly compliant with OpenGraph & Twitter Cards specs
  */
 export function generateOGImageSVG(params: OGImageParams): string {
-  const { title, category = 'STUDENT TOOLKIT', badge = '2026 EDITION', description, stats } = params;
+  const { title, category = 'PADHAKUKIT', badge = '2026 EDITION', description, stats } = params;
 
   // Escape XML characters
-  const safeTitle = (title || 'Student Toolkit').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeTitle = (title || 'PadhakuKit').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safeCategory = (category || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safeBadge = (badge || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safeDesc = (description || 'Free academic calculators, PDF processors, and AI study assistants.')
@@ -76,7 +76,7 @@ export function generateOGImageSVG(params: OGImageParams): string {
     </text>
 
     <text x="1010" y="485" fill="#38bdf8" font-family="system-ui, sans-serif" font-weight="600" font-size="18" text-anchor="end">
-      ${stats || '100% Free • Privacy First • 250+ Tools'}
+      ${stats || '100% Free • Privacy First • Tools'}
     </text>
   </svg>`;
 }

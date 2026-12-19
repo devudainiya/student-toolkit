@@ -55,7 +55,7 @@ export const AdPlaceholder: React.FC<AdPlaceholderProps> = ({
               Sponsored Student Offer | Google AdSense Slot #{adUnit.slotId}
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">
-              Upgrade to Student Plus to permanently disable all advertisements across 250+ tools.
+              Upgrade to Student Plus to permanently disable all advertisements across tools.
             </p>
           </div>
         </div>

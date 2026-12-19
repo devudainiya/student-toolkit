@@ -9,3 +9,7 @@
     display: none;
   }
 }
+
+@utility font-display {
+  font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+}

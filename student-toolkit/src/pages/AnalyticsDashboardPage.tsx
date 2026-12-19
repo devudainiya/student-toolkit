@@ -55,7 +55,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
   };
 
   const seoPackage = seoRegistry.generatePageSEOPackage(
-    'Real-Time Analytics & Traffic Dashboard - Student Toolkit',
+    'Real-Time Analytics & Traffic Dashboard - PadhakuKit',
     'Enterprise real-time analytics hub tracking tool usage, search engine indexing status, revenue, and Core Web Vitals performance.',
     '/analytics'
   );
