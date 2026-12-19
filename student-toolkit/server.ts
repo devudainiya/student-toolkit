@@ -77,7 +77,7 @@ function requireSameOrigin(req: Request, res: Response, next: NextFunction) {
 function startListening(port: number, attempts = 5) {
   app
     .listen(port, '0.0.0.0')
-    .once('listening', () => console.log(`[Student Toolkit] Express server listening on http://0.0.0.0:${port}`))
+    .once('listening', () => console.log(`[PadhakuKit] Express server listening on http://0.0.0.0:${port}`))
     .once('error', (err: any) => {
       if (err.code === 'EADDRINUSE' && attempts > 0) {
         console.warn(`Port ${port} in use – trying ${port + 1}`);
@@ -107,7 +107,7 @@ const getGeminiClient = () => {
 
 // 1. Health Endpoint
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', app: 'Student Toolkit SaaS - Technical SEO Engine', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', app: 'PadhakuKit', timestamp: new Date().toISOString() });
 });
 
 // AI endpoint rate limiter — limits by IP address (works correctly because of `trust proxy` above).

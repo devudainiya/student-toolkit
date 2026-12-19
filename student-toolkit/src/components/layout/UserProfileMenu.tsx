@@ -224,15 +224,6 @@ export const UserProfileMenu: React.FC = () => {
               <Settings className="w-4 h-4 text-slate-500" /> Account Settings
             </Link>
 
-            <div className="border-t border-slate-100 dark:border-slate-800 my-1 pt-1">
-              <Link
-                to="/admin"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-indigo-600 dark:text-indigo-400"
-              >
-                <Shield className="w-4 h-4" /> Admin Portal
-              </Link>
-            </div>
           </div>
 
           {/* Logout */}

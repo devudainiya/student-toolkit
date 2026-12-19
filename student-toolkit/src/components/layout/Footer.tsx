@@ -182,11 +182,6 @@ export const Footer: React.FC = () => {
           </h4>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link to="/pricing" className="text-amber-600 dark:text-amber-400 hover:underline font-bold transition flex items-center gap-1">
-                <Zap className="w-3.5 h-3.5 text-amber-500" /> Student Plus Pro
-              </Link>
-            </li>
-            <li>
               <Link to="/templates" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
                 Digital Templates
               </Link>
@@ -214,11 +209,6 @@ export const Footer: React.FC = () => {
             <li>
               <Link to="/developer" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
                 Developer API
-              </Link>
-            </li>
-            <li>
-              <Link to="/seo-engine" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
-                SEO Dashboard
               </Link>
             </li>
             <li>

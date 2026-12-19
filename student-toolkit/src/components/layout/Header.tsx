@@ -85,26 +85,8 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
             Study Guides
           </Link>
 
-          <Link
-            to="/pricing"
-            className="px-3 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500" /> Student Plus
-          </Link>
 
-          <Link
-            to="/seo-engine"
-            className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1"
-          >
-            SEO Engine
-          </Link>
 
-          <Link
-            to="/admin"
-            className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1"
-          >
-            <Shield className="w-3.5 h-3.5 text-indigo-500" /> Admin
-          </Link>
         </nav>
 
         {/* Right Action Controls */}
@@ -174,20 +156,6 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
               </Link>
             ))}
           </div>
-          <Link
-            to="/seo-engine"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-bold text-amber-600 dark:text-amber-400"
-          >
-            SEO Engine Dashboard
-          </Link>
-          <Link
-            to="/admin"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-bold text-indigo-600 dark:text-indigo-400"
-          >
-            Admin Portal
-          </Link>
         </div>
       )}
     </header>
