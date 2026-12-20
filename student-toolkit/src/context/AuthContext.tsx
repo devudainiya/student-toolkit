@@ -176,10 +176,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // SECURITY: a role stored in the browser can be edited by anyone, so never trust it.
         return { ...parsed, role: clampRole(parsed.role) };
       }
-      // Default to DEMO_REGISTERED_USER so user features are immediately visible
-      return DEMO_REGISTERED_USER;
+      // Visitors start signed out (no fake demo profile). Real accounts come with a real login system.
+      return null;
     } catch {
-      return DEMO_REGISTERED_USER;
+      return null;
     }
   });
 

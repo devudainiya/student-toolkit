@@ -51,105 +51,10 @@ export const UserProfileMenu: React.FC = () => {
     setShowLoginModal(false);
   };
 
+  // Signed-out visitors see no sign-in button for now: the old one only created an unverified local profile
+  // ("Continue with Google/GitHub" did not contact Google or GitHub). Show it again once real login exists.
   if (!isAuthenticated) {
-    return (
-      <>
-        <button
-          onClick={() => setShowLoginModal(true)}
-          className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition flex items-center gap-1.5"
-        >
-          <User className="w-3.5 h-3.5" />
-          <span>Sign In</span>
-        </button>
-
-        {showLoginModal && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-              <div className="text-center space-y-1">
-                <div className="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-2">
-                  <User className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-slate-100">Student Account Sign In</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Access your saved calculations, AI outputs &amp; study planners.</p>
-              </div>
-
-              {/* OAuth Provider Buttons */}
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() => handleOAuthLogin('google', 'Alex Rivera', 'alex.rivera@university.edu')}
-                  className="w-full py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition flex items-center justify-center gap-2"
-                >
-                  <Globe className="w-4 h-4 text-rose-500" /> Continue with Google
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleOAuthLogin('github', 'Dev Student', 'dev@student.org')}
-                  className="w-full py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition flex items-center justify-center gap-2"
-                >
-                  <Github className="w-4 h-4 text-slate-900 dark:text-white" /> Continue with GitHub
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleOAuthLogin('microsoft', 'Campus Member', 'member@campus.edu')}
-                  className="w-full py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition flex items-center justify-center gap-2"
-                >
-                  <Lock className="w-4 h-4 text-blue-500" /> Continue with Microsoft
-                </button>
-              </div>
-
-              <div className="relative flex items-center justify-center my-2">
-                <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
-                <span className="bg-white dark:bg-slate-900 px-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider absolute">
-                  Or Email Sign In
-                </span>
-              </div>
-
-              <form onSubmit={handleLoginSubmit} className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Alex Rivera"
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 font-semibold"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Student Email</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="student@university.edu"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 font-semibold"
-                  />
-                </div>
-
-                <div className="flex gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowLoginModal(false)}
-                    className="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="flex-1 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition"
-                  >
-                    Sign In
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-      </>
-    );
+    return null;
   }
 
   return (

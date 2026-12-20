@@ -30,14 +30,9 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
           </span>
 
           <div className="flex items-center gap-1">
-            {config.isPopular && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 flex items-center gap-0.5">
-                <Star className="w-3 h-3 fill-amber-500 text-amber-500" /> Popular
-              </span>
-            )}
-            {config.isTrending && (
+            {config.category === 'ai-tools' && (
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 flex items-center gap-0.5">
-                <Sparkles className="w-3 h-3 text-indigo-500" /> AI Ready
+                <Sparkles className="w-3 h-3 text-indigo-500" /> Uses AI
               </span>
             )}
           </div>

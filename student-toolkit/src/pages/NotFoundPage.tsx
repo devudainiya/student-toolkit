@@ -26,7 +26,7 @@ export const NotFoundPage: React.FC = () => {
             Tool or Page Not Found
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-            The study tool or directory page you requested couldn't be located. It might have been moved or updated in our 250+ suite catalog.
+            The study tool or directory page you requested couldn't be located. It might have been moved or updated since you last visited.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export const NotFoundPage: React.FC = () => {
             className="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
           >
             <Search className="w-4 h-4" />
-            <span>Search 250+ Tools</span>
+            <span>Search Tools</span>
           </button>
 
           <Link

@@ -5,7 +5,6 @@ import { useSearch } from '../../context/SearchContext';
 import { CATEGORY_LIST } from '../../config/categories';
 import { MegaMenu } from './MegaMenu';
 import { UserProfileMenu } from './UserProfileMenu';
-import { NotificationCenter } from './NotificationCenter';
 import { CategoryRibbon } from './CategoryRibbon';
 import {
   GraduationCap,
@@ -103,10 +102,6 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
             </kbd>
           </button>
 
-          {/* Notifications Center (hidden on very small phones so the header never overflows) */}
-          <div className="hidden min-[420px]:block">
-            <NotificationCenter />
-          </div>
 
           {/* Dark / Light Toggle */}
           <button

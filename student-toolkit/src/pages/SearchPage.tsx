@@ -15,11 +15,11 @@ export const SearchPage: React.FC = () => {
 
   const seoMetadata = {
     title: `Search Student Tools | PadhakuKit`,
-    metaDescription: `Search 250+ academic tools including GPA calculators, word counters, essay outliners, and study flashcards.`,
+    metaDescription: `Search academic tools including GPA calculators, word counters, essay outliners, and study flashcards.`,
     keywords: `search student tools, gpa calculator search, essay tool search`,
     canonicalUrl: `https://studenttoolkit.app/search`,
     ogTitle: `Search Student Tools`,
-    ogDescription: `Search 250+ free academic tools.`,
+    ogDescription: `Search free academic tools.`,
     ogUrl: `https://studenttoolkit.app/search`,
     twitterTitle: `Search Student Tools`,
     twitterDescription: `Search free student tools.`,

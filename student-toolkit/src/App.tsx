@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AdminProvider, useAdmin } from './context/AdminContext';
 import { SearchProvider } from './context/SearchContext';
@@ -56,8 +56,8 @@ const AppContent: React.FC = () => {
         <Route path="/search" element={<SearchPage />} />
 
         {/* Monetization & Premium Routes */}
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/premium" element={<PricingPage />} />
+        <Route path="/pricing" element={<Navigate to="/" replace />} />
+        <Route path="/premium" element={<Navigate to="/" replace />} />
         <Route path="/templates" element={<TemplateMarketplacePage />} />
         <Route path="/developer" element={<DeveloperPage />} />
         <Route path="/api-access" element={<DeveloperPage />} />
