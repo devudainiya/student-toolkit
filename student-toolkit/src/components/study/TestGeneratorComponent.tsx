@@ -556,9 +556,9 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
               <Brain className="w-3.5 h-3.5 text-blue-500" />
               <span>AI Exam &amp; Mock Test Engine</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
               AI Online Test &amp; Exam Paper Generator
-            </h1>
+            </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
               Select from 200+ entrance &amp; competitive exams or create a custom test. Generate authentic mock papers with AI or directly from your uploaded study notes and textbook PDFs.
             </p>
@@ -1081,7 +1081,7 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Automated AI Test Evaluation</span>
-                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">{examTitle} Result</h1>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">{examTitle} Result</h2>
                 <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subjectsText}</div>
               </div>
 
