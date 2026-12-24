@@ -5,7 +5,7 @@ import { seoRegistry } from '../registry/SEORegistry';
 import { ArticleType } from '../types';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEOHead } from '../components/common/SEOHead';
-import { NewsletterBox } from '../components/blog/NewsletterBox';
+import { AdSlot } from '../components/common/AdSlot';
 import { BookOpen, Clock, ArrowRight, Search, TrendingUp, Sparkles, Filter, User } from 'lucide-react';
 
 export const BlogPage: React.FC = () => {
@@ -234,7 +234,7 @@ export const BlogPage: React.FC = () => {
       </div>
 
       {/* Newsletter Box */}
-      <NewsletterBox />
+      <AdSlot name="inline" />
     </div>
   );
 };

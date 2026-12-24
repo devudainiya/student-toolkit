@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CATEGORY_LIST } from '../../config/categories';
 import { Grid, Sparkles, Layers } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../../lib/icons';
 
 export const CategoryRibbon: React.FC = () => {
   const location = useLocation();
@@ -41,6 +41,12 @@ export const CategoryRibbon: React.FC = () => {
             </Link>
           );
         })}
+        <Link
+          to="/mock-test"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all bg-[#FFC42E] text-[#15123A] hover:brightness-110 border border-[#FFC42E]"
+        >
+          <span>AI Mock Tests</span>
+        </Link>
       </div>
     </div>
   );

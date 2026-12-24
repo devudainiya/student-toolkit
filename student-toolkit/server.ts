@@ -4,17 +4,9 @@ import crypto from 'crypto';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
 import rateLimit from 'express-rate-limit';
-import { SITE_CONFIG } from './src/config/siteConfig.ts';
+import fs from 'fs';
+import compression from 'compression';
 import { GoogleGenAI } from '@google/genai';
-import { generateRobotsTxt } from './src/lib/seo/robotsTxt.ts';
-import {
-  generateSitemapIndexXML,
-  generatePagesSitemapXML,
-  generateCategorySitemapXML,
-  generateToolsSitemapXML,
-  generateImageSitemapXML,
-  generateNewsSitemapXML,
-} from './src/lib/seo/sitemaps.ts';
 
 dotenv.config();
 
@@ -25,9 +17,27 @@ const IS_PROD = process.env.NODE_ENV === 'production' || process.env.RENDER === 
 
 // --- Security baseline -------------------------------------------------------------------------------
 app.disable('x-powered-by'); // don't advertise "Express"
+app.use(compression()); // smaller downloads (JavaScript and HTML are compressed)
 // Render puts a proxy in front of the app. Without this, every visitor looks like the same IP and the
 // per-IP rate limits below would be shared by ALL users.
 app.set('trust proxy', 1);
+// Optional services, switched on with Render environment variables (see the setup notes)
+const GA_ID = process.env.GA_MEASUREMENT_ID || '';
+const ADSENSE_CLIENT = process.env.ADSENSE_CLIENT || '';
+const GSC_VERIFICATION = process.env.GSC_VERIFICATION || '';
+const ORIGIN_ENV = (process.env.SITE_URL || '').replace(/\/+$/, '');
+const adsOn = !!ADSENSE_CLIENT;
+const scriptExtra = [
+  ...(GA_ID ? ['https://www.googletagmanager.com'] : []),
+  ...(adsOn ? ['https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.adtrafficquality.google', 'https://www.google.com', 'https://googleads.g.doubleclick.net'] : []),
+];
+const connectExtra = [
+  ...(GA_ID ? ['https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'] : []),
+  ...(adsOn ? ['https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.doubleclick.net', 'https://*.adtrafficquality.google', 'https://www.google.com'] : []),
+];
+const frameExtra = adsOn ? ['https://googleads.g.doubleclick.net', 'https://*.googlesyndication.com', 'https://tpc.googlesyndication.com', 'https://www.google.com', 'https://*.adtrafficquality.google'] : [];
+const imgExtra = [...(GA_ID ? ['https://www.google-analytics.com', 'https://*.google-analytics.com'] : []), ...(adsOn ? ['https:'] : [])];
+
 app.use(
   helmet({
     // The strict CSP is only enabled in production because Vite's dev server needs inline scripts / websockets.
@@ -36,13 +46,13 @@ app.use(
           useDefaults: true,
           directives: {
             'default-src': ["'self'"],
-            'script-src': ["'self'", 'https://www.googletagmanager.com', 'https://www.clarity.ms'],
+            'script-src': ["'self'", ...scriptExtra],
             'style-src': ["'self'", "'unsafe-inline'"],
-            'img-src': ["'self'", 'data:', 'blob:', 'https://images.unsplash.com', 'https://api.dicebear.com', 'https://www.google-analytics.com'],
+            'img-src': ["'self'", 'data:', 'blob:', 'https://images.unsplash.com', 'https://api.dicebear.com', ...imgExtra],
             'font-src': ["'self'", 'data:'],
-            'connect-src': ["'self'", 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.clarity.ms'],
+            'connect-src': ["'self'", ...connectExtra],
             'worker-src': ["'self'", 'blob:'],
-            'frame-src': ["'self'", 'blob:'],
+            'frame-src': ["'self'", 'blob:', ...frameExtra],
             'object-src': ["'none'"],
             'base-uri': ["'self'"],
             'form-action': ["'self'"],
@@ -114,7 +124,7 @@ app.get('/api/health', (req, res) => {
 // Override with AI_HOURLY_LIMIT in the Render environment variables.
 const aiRateLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour window
-  limit: Number(process.env.AI_HOURLY_LIMIT) || 15,
+  limit: Number(process.env.AI_HOURLY_LIMIT) || 30,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many AI requests from this device. Please try again later.' },
@@ -176,7 +186,7 @@ app.post('/api/ai/generate', requireSameOrigin, aiRateLimiter, async (req, res) 
     const response = await ai.models.generateContent({
       model: AI_MODEL,
       contents: prompt,
-      config: { systemInstruction: finalInstruction, maxOutputTokens: 4096 },
+      config: { systemInstruction: finalInstruction, maxOutputTokens: 8192 },
     });
 
     return res.json({ text: response.text ?? '' });
@@ -253,92 +263,6 @@ app.post('/api/admin/logout', requireSameOrigin, (_req, res) => {
   res.json({ authenticated: false });
 });
 
-// Sample mock tool dataset for server sitemap rendering
-const SAMPLE_TOOLS = [
-  {
-    id: 'gpa-calculator',
-    slug: 'gpa-calculator',
-    name: 'College GPA Calculator',
-    shortDescription: 'Calculate college semester, cumulative, and target GPA.',
-    category: 'calculators',
-    status: 'active',
-    isPopular: true,
-  },
-  {
-    id: 'pdf-merger',
-    slug: 'pdf-merger',
-    name: 'Client-Side PDF Merger',
-    shortDescription: 'Combine multiple PDF documents offline in your browser.',
-    category: 'pdf-tools',
-    status: 'active',
-    isPopular: true,
-  },
-  {
-    id: 'ai-essay-outliner',
-    slug: 'ai-essay-outliner',
-    name: 'Gemini AI Essay Outliner',
-    shortDescription: 'Generate thesis statement and essay outline automatically.',
-    category: 'ai-tools',
-    status: 'active',
-    isPopular: true,
-  },
-  {
-    id: 'word-counter',
-    slug: 'word-counter',
-    name: 'Academic Word & Readability Counter',
-    shortDescription: 'Analyze Flesch-Kincaid readability score and word count.',
-    category: 'writing-tools',
-    status: 'active',
-    isPopular: true,
-  },
-  {
-    id: 'pomodoro-timer',
-    slug: 'pomodoro-timer',
-    name: 'Pomodoro Study Timer',
-    shortDescription: 'Scientifically backed 25/5 focus interval timer.',
-    category: 'study-tools',
-    status: 'active',
-    isPopular: true,
-  },
-] as any[];
-
-// 3. Technical XML Sitemap Feeds
-app.get('/sitemap.xml', (req, res) => {
-  res.header('Content-Type', 'application/xml');
-  res.send(generateSitemapIndexXML());
-});
-
-app.get('/sitemap-pages.xml', (req, res) => {
-  res.header('Content-Type', 'application/xml');
-  res.send(generatePagesSitemapXML());
-});
-
-app.get('/sitemap-categories.xml', (req, res) => {
-  res.header('Content-Type', 'application/xml');
-  res.send(generateCategorySitemapXML());
-});
-
-app.get('/sitemap-tools.xml', (req, res) => {
-  res.header('Content-Type', 'application/xml');
-  res.send(generateToolsSitemapXML(SAMPLE_TOOLS));
-});
-
-app.get('/sitemap-images.xml', (req, res) => {
-  res.header('Content-Type', 'application/xml');
-  res.send(generateImageSitemapXML(SAMPLE_TOOLS));
-});
-
-app.get('/sitemap-news.xml', (req, res) => {
-  res.header('Content-Type', 'application/xml');
-  res.send(generateNewsSitemapXML());
-});
-
-// 4. Dynamic Robots.txt Endpoint
-app.get('/robots.txt', (req, res) => {
-  res.header('Content-Type', 'text/plain');
-  res.send(generateRobotsTxt());
-});
-
 // Start Express Server with Vite integration
 async function startServer() {
   if (!IS_PROD) {
@@ -351,9 +275,94 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    const template = fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+
+    // Per-page title, description, structured data and text, written at build time (scripts/build-seo.ts)
+    type Entry = { title: string; description: string; h1: string; body: string; jsonLd: unknown[]; index: boolean };
+    let manifest: { generatedAt?: string; routes: Record<string, Entry>; redirects: Record<string, string>; noindexPrefixes: string[] } = { routes: {}, redirects: {}, noindexPrefixes: [] };
+    try {
+      manifest = JSON.parse(fs.readFileSync(path.join(distPath, 'seo-manifest.json'), 'utf8'));
+    } catch {
+      console.warn('[PadhakuKit] seo-manifest.json not found: pages are served without pre-rendered search data.');
+    }
+
+    const originOf = (req: Request) => ORIGIN_ENV || `${req.protocol}://${req.get('host')}`;
+    const escHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escAttr = (v: string) => escHtml(v).replace(/"/g, '&quot;');
+
+    const slotsJson = JSON.stringify({
+      top: process.env.ADSENSE_SLOT_TOP || '',
+      inline: process.env.ADSENSE_SLOT_INLINE || '',
+      sidebar: process.env.ADSENSE_SLOT_SIDEBAR || '',
+      bottom: process.env.ADSENSE_SLOT_BOTTOM || '',
+    });
+
+    const renderPage = (req: Request, cleanPath: string, entry: Entry | null, noindex: boolean) => {
+      const origin = originOf(req);
+      const fill = (v: string) => v.split('{{ORIGIN}}').join(origin);
+      let head = '';
+      let html = template;
+      if (entry) {
+        const title = fill(entry.title);
+        const description = fill(entry.description);
+        const url = origin + (cleanPath === '/' ? '/' : cleanPath);
+        html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escHtml(title)}</title>`).replace(/<meta name="description"[^>]*>/, '');
+        head +=
+          `<meta name="description" content="${escAttr(description)}">` +
+          `<link rel="canonical" href="${escAttr(url)}">` +
+          `<meta property="og:site_name" content="PadhakuKit"><meta property="og:type" content="website">` +
+          `<meta property="og:title" content="${escAttr(title)}"><meta property="og:description" content="${escAttr(description)}"><meta property="og:url" content="${escAttr(url)}">` +
+          `<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escAttr(title)}"><meta name="twitter:description" content="${escAttr(description)}">`;
+        for (const ld of entry.jsonLd || []) {
+          head += `<script type="application/ld+json">${fill(JSON.stringify(ld)).replace(/</g, '\\u003c')}</script>`;
+        }
+        html = html.replace('<div id="root"></div>', `<div id="root">${fill(entry.body)}</div>`);
+      }
+      if (noindex) head += '<meta name="robots" content="noindex, follow">';
+      if (GSC_VERIFICATION) head += `<meta name="google-site-verification" content="${escAttr(GSC_VERIFICATION)}">`;
+      if (GA_ID) head += `<meta name="x-ga-id" content="${escAttr(GA_ID)}">`;
+      if (ADSENSE_CLIENT) head += `<meta name="x-adsense-client" content="${escAttr(ADSENSE_CLIENT)}"><meta name="x-adsense-slots" content='${escAttr(slotsJson).replace(/'/g, '&#39;')}'>`;
+      return html.replace('</head>', `${head}</head>`);
+    };
+
+    // Static files. Built files have a hash in their name, so they can be cached for a year.
+    app.use('/assets', express.static(path.join(distPath, 'assets'), { maxAge: '1y', immutable: true }));
+    app.use(express.static(distPath, { index: false, setHeaders: (res, filePath) => { if (filePath.endsWith('sw.js')) res.setHeader('Cache-Control', 'no-cache'); } }));
+
+    app.get('/robots.txt', (req, res) => {
+      res.type('text/plain').send(['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /admin', 'Disallow: /dashboard', '', `Sitemap: ${originOf(req)}/sitemap.xml`, ''].join('\n'));
+    });
+
+    app.get('/sitemap.xml', (req, res) => {
+      const origin = originOf(req);
+      const day = (manifest.generatedAt || new Date().toISOString()).slice(0, 10);
+      const urls = Object.entries(manifest.routes)
+        .filter(([, e]) => e.index)
+        .map(([p]) => `  <url><loc>${origin}${p === '/' ? '/' : p}</loc><lastmod>${day}</lastmod></url>`)
+        .join('\n');
+      res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+    });
+
     app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Not found' });
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      const lower = req.path.toLowerCase();
+      const clean = lower.length > 1 ? lower.replace(/\/+$/, '') : lower;
+
+      const moved = manifest.redirects[clean];
+      if (moved) return res.redirect(301, moved);
+      if (clean !== req.path && manifest.routes[clean]) return res.redirect(301, clean + qs);
+
+      const entry = manifest.routes[clean] || null;
+      const noindex = manifest.noindexPrefixes.some((p) => clean === p || clean.startsWith(p + '/')) || (!!entry && !entry.index);
+      res.set('Cache-Control', 'no-cache');
+      if (entry || noindex) {
+        if (noindex) res.set('X-Robots-Tag', 'noindex, follow');
+        return res.status(200).type('html').send(renderPage(req, clean, entry, noindex));
+      }
+      // Unknown address: a real 404 (the app still shows its friendly "not found" page)
+      res.set('X-Robots-Tag', 'noindex');
+      return res.status(404).type('html').send(renderPage(req, clean, null, true));
     });
   }
 

@@ -7,6 +7,15 @@ interface SEOHeadProps {
 
 export const SEOHead: React.FC<SEOHeadProps> = ({ metadata }) => {
   useEffect(() => {
+    // Use the real address of this site (works for the Render address now and your own domain later)
+    const origin = window.location.origin;
+    const fix = (v: string) => (v || '').split('https://studenttoolkit.app').join(origin).split('https://padhakukit.com').join(origin);
+    metadata = {
+      ...metadata,
+      canonicalUrl: fix(metadata.canonicalUrl),
+      ogUrl: fix(metadata.ogUrl),
+      schemas: JSON.parse(fix(JSON.stringify(metadata.schemas || []))),
+    };
     // 1. Update Title
     document.title = metadata.title;
 

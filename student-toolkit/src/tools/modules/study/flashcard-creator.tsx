@@ -4,7 +4,7 @@ import { ToolLayout } from '../../../layouts/ToolLayout';
 import { FlashcardComponent } from '../../../components/study/FlashcardComponent';
 
 const FlashcardCreatorPage: React.FC = () => {
-  const tool = toolRegistry.getTool('flashcard-creator')!;
+  const tool = toolRegistry.getTool('flashcard-maker')!;
   return (
     <ToolLayout tool={tool}>
       <FlashcardComponent />
@@ -14,9 +14,9 @@ const FlashcardCreatorPage: React.FC = () => {
 
 toolRegistry.register(
   {
-    id: 'flashcard-creator',
-    slug: 'flashcard-creator',
-    name: 'Interactive Flashcard Creator & Deck Trainer',
+    id: 'flashcard-maker',
+    slug: 'flashcard-maker',
+    name: 'Flashcard Maker & Deck Trainer',
     shortDescription: 'Create custom study flashcards, train memory with interactive flip cards, and track mastery.',
     category: 'study-tools',
     iconName: 'Layers',

@@ -19,7 +19,6 @@ import {
   Flame,
   FileCheck,
 } from 'lucide-react';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 
 import { AiToolSpec, AiGenerationResult } from '../../engine/ai/types';
 import { providerLayer } from '../../engine/ai/ProviderLayer';
@@ -99,6 +98,7 @@ export const UniversalAiTool: React.FC<UniversalAiToolProps> = ({ spec }) => {
   };
 
   const handleDownloadPdf = async () => {
+    const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
     if (!result?.text) return;
     try {
       const pdfDoc = await PDFDocument.create();

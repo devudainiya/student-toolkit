@@ -9,8 +9,10 @@ import { SEOHead } from '../components/common/SEOHead';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { useSearch } from '../context/SearchContext';
 import { Reveal, Stagger, StaggerItem, ScrollProgressBar, HorizontalShowcase } from '../components/home/motion';
+import { AdSlot } from '../components/common/AdSlot';
+import { MOCK_EXAM_PAGES } from '../data/mockExamPages';
 import { Search, ArrowRight, Clock, BookOpen, Sparkles } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../lib/icons';
 
 const HeroScene = lazy(() => import('../components/home/HeroScene'));
 
@@ -154,6 +156,37 @@ export const HomePage: React.FC = () => {
           </motion.div>
         </section>
 
+        {/* Flagship: AI mock tests */}
+        <section className="max-w-7xl mx-auto px-4">
+          <Reveal>
+            <div className="rounded-3xl border border-[#8B7CFF]/40 bg-gradient-to-br from-[#15123A] to-[#221E5A] text-[#F7F5FF] p-6 sm:p-10 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
+              <div className="space-y-4">
+                <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-[#FFC42E] text-[#15123A]">Our most-used tool</span>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">Free AI mock tests for your exam</h2>
+                <p className="text-sm sm:text-base text-[#D8D3F5] leading-relaxed max-w-xl">
+                  Pick JEE, NEET, UPSC, SSC, banking or any exam. Take a timed test in an exam-style screen, see which topics are weak, then retry only your mistakes.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <Link to="/mock-test" className="inline-flex items-center gap-2 min-h-12 px-6 rounded-2xl bg-[#FFC42E] text-[#15123A] font-bold text-sm hover:brightness-110 transition">
+                    Start a mock test <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+              <ul className="grid grid-cols-2 gap-2" aria-label="Popular mock tests">
+                {MOCK_EXAM_PAGES.slice(0, 6).map((p) => (
+                  <li key={p.slug}>
+                    <Link to={`/mock-test/${p.slug}`} className="flex items-center justify-between gap-2 min-h-11 px-4 rounded-xl border border-white/20 hover:bg-white/10 hover:border-[#FFC42E] text-sm font-semibold transition">
+                      {p.shortName} <ArrowRight className="w-3.5 h-3.5 opacity-70" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </section>
+
+        <div className="max-w-7xl mx-auto px-4"><AdSlot name="top" /></div>
+
         {/* Categories */}
         <section className="max-w-7xl mx-auto px-4 space-y-8">
           <Reveal>
@@ -227,6 +260,8 @@ export const HomePage: React.FC = () => {
           ))}
         </section>
 
+        <div className="max-w-7xl mx-auto px-4"><AdSlot name="inline" /></div>
+
         {/* Study guides */}
         <section className="max-w-7xl mx-auto px-4 space-y-8">
           <Reveal>
@@ -284,6 +319,8 @@ export const HomePage: React.FC = () => {
             />
           </Reveal>
         </section>
+
+        <div className="max-w-7xl mx-auto px-4"><AdSlot name="bottom" /></div>
 
         {/* Closing call to action */}
         <section className="max-w-7xl mx-auto px-4">

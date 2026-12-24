@@ -985,6 +985,26 @@ export const EXAMS_DATABASE: ExamInfo[] = [
 
   // --- Custom / Write-in Exam Fallback ---
   {
+    id: 'cuet-ug',
+    name: 'CUET UG (Common University Entrance Test)',
+    category: 'School Boards & K-12',
+    popularSubjects: ['General Test (Reasoning, GK, Maths)', 'English Language', 'Domain Subject (as chosen)'],
+    defaultQuestions: 25,
+    defaultTimeMins: 30,
+    defaultPositiveMarks: 5,
+    defaultNegativeMarks: -1,
+  },
+  {
+    id: 'ugc-net-paper1',
+    name: 'UGC NET Paper 1 (Teaching & Research Aptitude)',
+    category: 'Law, Humanities & Design',
+    popularSubjects: ['Teaching Aptitude', 'Research Aptitude', 'Reading Comprehension', 'Logical Reasoning', 'Data Interpretation', 'ICT', 'People, Development & Environment', 'Higher Education System'],
+    defaultQuestions: 25,
+    defaultTimeMins: 30,
+    defaultPositiveMarks: 2,
+    defaultNegativeMarks: 0,
+  },
+  {
     id: 'custom-exam',
     name: 'Other / Write Custom Exam Name...',
     category: 'Custom & Other',

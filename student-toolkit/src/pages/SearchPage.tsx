@@ -4,6 +4,7 @@ import { CATEGORY_LIST } from '../config/categories';
 import { ToolCard } from '../components/common/ToolCard';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEOHead } from '../components/common/SEOHead';
+import { AdSlot } from '../components/common/AdSlot';
 import { CategoryId } from '../types';
 import { Search } from 'lucide-react';
 
@@ -79,6 +80,7 @@ export const SearchPage: React.FC = () => {
           </div>
         )}
       </div>
+      <AdSlot name="bottom" />
     </div>
   );
 };

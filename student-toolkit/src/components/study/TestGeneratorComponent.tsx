@@ -1,9 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { EXAMS_DATABASE, EXAM_CATEGORIES, ExamInfo } from '../../data/examsData';
 import { providerLayer } from '../../engine/ai/ProviderLayer';
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { formatCleanHumanText, formatPdfSafeText } from '../../utils/textFormatter';
 import { generateNonRepeatingQuestions, normalizeQuestionSignature } from '../../data/fallbackQuestions';
+import {
+  parseQuestionJson,
+  isValidRawQuestion,
+  computeTopicStats,
+  loadHistory,
+  saveHistory,
+  buildShareText,
+  type HistoryEntry,
+} from './mockTestHelpers';
+import { Share2 as ShareIcon, History as HistoryIcon, Repeat as RepeatIcon, TrendingUp as TrendIcon } from 'lucide-react';
 import {
   Sparkles,
   Search,
@@ -42,7 +51,7 @@ export interface QuestionItem {
 
 export type QuestionStatus = 'unvisited' | 'answered' | 'unanswered' | 'review' | 'answered_review';
 
-export const TestGeneratorComponent: React.FC = () => {
+export const TestGeneratorComponent: React.FC<{ initialExamId?: string }> = ({ initialExamId }) => {
   // Step navigation: 'config' | 'generating' | 'test' | 'analysis'
   const [step, setStep] = useState<'config' | 'generating' | 'test' | 'analysis'>('config');
 
@@ -79,6 +88,56 @@ export const TestGeneratorComponent: React.FC = () => {
 
   // Persistent anti-repetition registry across tests
   const seenQuestionsRef = useRef<Set<string>>(new Set<string>());
+
+  // Where the questions came from, per-question timing, history and keyboard actions
+  const [generationInfo, setGenerationInfo] = useState<{ ai: number; bank: number }>({ ai: 0, bank: 0 });
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [configNotice, setConfigNotice] = useState<string>('');
+  const [shareNotice, setShareNotice] = useState<string>('');
+  const timeSpentRef = useRef<Record<number, number>>({});
+  const enteredAtRef = useRef<number>(0);
+  const activeIdxRef = useRef<number>(0);
+  const resultSavedRef = useRef<boolean>(false);
+  const actionsRef = useRef<{ select: (k: 'A' | 'B' | 'C' | 'D') => void; next: () => void; mark: () => void; prev: () => void } | null>(null);
+  activeIdxRef.current = activeQuestionIdx;
+
+  // Time spent on the question being left (used for the per-topic time analysis)
+  const commitTime = () => {
+    const now = Date.now();
+    if (enteredAtRef.current) {
+      const idx = activeIdxRef.current;
+      timeSpentRef.current[idx] = (timeSpentRef.current[idx] || 0) + (now - enteredAtRef.current);
+    }
+    enteredAtRef.current = now;
+  };
+
+  // Preselect the exam from the page (exam landing pages) or from ?exam=... in the address, and load past results
+  useEffect(() => {
+    const wanted = initialExamId || new URLSearchParams(window.location.search).get('exam');
+    const exam = wanted ? EXAMS_DATABASE.find((e) => e.id === wanted) : undefined;
+    if (exam) handleSelectExam(exam);
+    setHistory(loadHistory());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialExamId]);
+
+  // Keyboard shortcuts while taking the test: A-D or 1-4 answer, N next, M mark, P previous
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (step !== 'test' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
+      const a = actionsRef.current;
+      if (!a) return;
+      const k = e.key.toLowerCase();
+      if (['a', 'b', 'c', 'd'].includes(k)) a.select(k.toUpperCase() as 'A' | 'B' | 'C' | 'D');
+      else if (['1', '2', '3', '4'].includes(k)) a.select((['A', 'B', 'C', 'D'] as const)[Number(k) - 1]);
+      else if (k === 'n' || e.key === 'ArrowRight') a.next();
+      else if (k === 'm') a.mark();
+      else if (k === 'p' || e.key === 'ArrowLeft') a.prev();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [step]);
 
   useEffect(() => {
     try {
@@ -158,172 +217,118 @@ export const TestGeneratorComponent: React.FC = () => {
   }, [isTimerRunning, isUntimed, secondsRemaining]);
 
   // Generate Mock Test via AI
+  // Start a test from a list of questions (new test, "retry my mistakes", "practise weak topics")
+  const beginTest = (list: QuestionItem[], info: { ai: number; bank: number }, minutes?: number) => {
+    const numbered = list.map((q, i) => ({ ...q, id: i + 1 }));
+    setQuestions(numbered);
+    setUserAnswers({});
+    const initStatuses: Record<number, QuestionStatus> = {};
+    numbered.forEach((_, idx) => {
+      initStatuses[idx] = idx === 0 ? 'unanswered' : 'unvisited';
+    });
+    setQuestionStatuses(initStatuses);
+    setGenerationInfo(info);
+    timeSpentRef.current = {};
+    enteredAtRef.current = Date.now();
+    setConfigNotice('');
+    setShareNotice('');
+    setActiveQuestionIdx(0);
+    setSecondsRemaining((minutes ?? timeLimitMins) * 60);
+    setTestStartTime(Date.now());
+    setIsTimerRunning(true);
+    setStep('test');
+  };
+
+  const AI_BATCH_SIZE = 12; // questions asked per AI call, so long tests are never cut off
+
   const handleGenerateTest = async () => {
     setStep('generating');
-    setGenerationProgress(`Formulating ${questionCount} questions for ${examTitle}...`);
+    setGenerationProgress(`Preparing ${questionCount} questions for ${examTitle}...`);
 
     const systemPrompt = `You are a senior national examiner and question setter for ${examTitle}. Generate high-quality multiple-choice questions (MCQs) in valid JSON format.
 
 CRITICAL WRITING & FORMATTING RULES:
 1. Write ALL questions, options, and explanations in plain, clean, natural human text.
-2. ABSOLUTELY NEVER use raw LaTeX symbols, dollar signs ($), \\frac, \\text, \\sqrt, or raw code formatting.
-3. Express variables, formulas, and units in standard readable plain English:
-   - Write 'mass m' (NOT '$m$')
-   - Write 'radius R' (NOT '$R$')
-   - Write 'velocity v0' (NOT '$v_0$')
-   - Write 'coefficient of friction mu' or 'µ' (NOT '$\\mu$')
-   - Write 'time t' (NOT '$t$')
-   - Write fractions cleanly like '2/5' (NOT '\\frac{2}{5}')
-   - Write square roots like 'sqrt(g*R)' or '√(g*R)' (NOT '\\sqrt{gR}')
-4. Make every question and option completely natural and easy for any human student to read.`;
+2. NEVER use raw LaTeX symbols, dollar signs ($), \\frac, \\text, \\sqrt, or raw code formatting.
+3. Express variables, formulas, and units in readable plain text: 'mass m', 'radius R', 'velocity v0', 'mu', fractions like 2/5, roots like sqrt(g*R).
+4. Every question must have exactly one correct option, and the answer key must be right. Double-check calculations before answering.`;
 
-    const antiRepeatMandate = `
-ANTI-REPETITION MANDATE:
-- Every question must be 100% unique, distinct, and novel.
-- Do NOT repeat or duplicate questions previously asked in past attempts.
-- Ensure every single question tests different formulas, concepts, or subtopics.`;
+    const collected: QuestionItem[] = [];
+    const sigs = new Set<string>();
+    let aiUnavailable = false;
+    let noProgress = 0;
 
-    const userPrompt = `
-Generate exactly ${questionCount} UNIQUE MCQs for the exam "${examTitle}".
-Variation Nonce: ${Date.now()}-${Math.floor(Math.random() * 10000)}
-Subjects / Topics: ${subjectsText || 'General Core Syllabus'}
-Difficulty: ${difficultyLevel}
-${antiRepeatMandate}
-${sourceMode === 'notes' && notesContent ? `Base questions directly on this uploaded study content:\n"""${notesContent.slice(0, 6000)}"""` : 'Use authentic past-paper style question patterns.'}
-
-CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown text or LaTeX markup. Each object must have:
-[
-  {
-    "id": 1,
-    "question": "Clear, precise human-readable question text without dollar signs or LaTeX?",
-    "options": ["A) Option 1", "B) Option 2", "C) Option 3", "D) Option 4"],
-    "correctAnswer": "A",
-    "explanation": "Step-by-step detailed solution rationale in plain text.",
-    "topic": "Core Subject Topic"
-  }
-]
-`;
+    const toQuestion = (q: any, idx: number): QuestionItem => ({
+      id: idx + 1,
+      question: formatCleanHumanText(q.question),
+      options: q.options.map((opt: string, oIdx: number) => {
+        const cleaned = formatCleanHumanText(opt);
+        const letter = ['A', 'B', 'C', 'D'][oIdx];
+        return /^[A-D][).]\s*/.test(cleaned) ? cleaned : `${letter}) ${cleaned}`;
+      }),
+      correctAnswer: q.correctAnswer.trim().toUpperCase().charAt(0) as 'A' | 'B' | 'C' | 'D',
+      explanation: formatCleanHumanText(q.explanation || '') || 'Work through each option and eliminate the ones that contradict the core concept.',
+      topic: formatCleanHumanText(q.topic || '') || (subjectsText.split(',')[0] || 'Core Subject').trim(),
+    });
 
     try {
-      setGenerationProgress('Querying AI Engine & Verifying Answer Keys...');
-      const res = await providerLayer.generate({
-        toolId: 'test-generator',
-        inputs: {
-          exam: examTitle,
-          subjects: subjectsText,
-          difficulty: difficultyLevel,
-          questionCount,
-          seed: `${Date.now()}-${Math.random()}`,
-        },
-        prompt: userPrompt,
-        systemInstruction: systemPrompt,
-      });
+      while (collected.length < questionCount && !aiUnavailable && noProgress < 2) {
+        const want = Math.min(AI_BATCH_SIZE, questionCount - collected.length);
+        setGenerationProgress(`Writing questions ${collected.length + 1} to ${collected.length + want} of ${questionCount}...`);
+        const avoid = collected.slice(-30).map((q) => `- ${q.question.slice(0, 70)}`).join('\n');
+        const userPrompt = `Generate exactly ${want} UNIQUE MCQs for the exam "${examTitle}".
+Variation nonce: ${Date.now()}-${Math.floor(Math.random() * 10000)}
+Subjects / topics (spread questions across them): ${subjectsText || 'General Core Syllabus'}
+Difficulty: ${difficultyLevel}
+Every question must test a different concept. Do not repeat any question from earlier tests.
+${avoid ? `Questions already written in this test (do NOT repeat or rephrase them):\n${avoid}\n` : ''}${sourceMode === 'notes' && notesContent ? `Base the questions directly on this study material:\n"""${notesContent.slice(0, 6000)}"""` : 'Use authentic past-paper style questions.'}
 
-      let parsedQuestions: QuestionItem[] = [];
-      try {
-        // Clean markdown code blocks if any
-        let cleanText = res.text.trim();
-        if (cleanText.includes('```')) {
-          cleanText = cleanText.replace(/```json/gi, '').replace(/```/g, '').trim();
-        }
-        parsedQuestions = JSON.parse(cleanText);
-      } catch (parseErr) {
-        console.warn('JSON parse failed, generating structured fallback questions:', parseErr);
-        parsedQuestions = [];
-      }
+Return ONLY a valid JSON array, with no other text. Each item:
+[{"question": "...", "options": ["A) ...", "B) ...", "C) ...", "D) ..."], "correctAnswer": "A", "explanation": "Short step-by-step solution in plain text.", "topic": "Specific topic name"}]`;
 
-      if (!Array.isArray(parsedQuestions)) {
-        parsedQuestions = [];
-      }
-
-      // Deduplicate questions against current batch and historical session questions
-      const uniqueFormatted: QuestionItem[] = [];
-      const currentBatchSigs = new Set<string>();
-
-      for (const q of parsedQuestions) {
-        if (uniqueFormatted.length >= questionCount) break;
-        const cleanedQuestion = formatCleanHumanText(q.question);
-        if (!cleanedQuestion || cleanedQuestion.length < 10) continue;
-        const sig = normalizeQuestionSignature(cleanedQuestion);
-
-        // Check if seen before in current batch or in previous tests
-        if (currentBatchSigs.has(sig) || seenQuestionsRef.current.has(sig)) {
-          continue;
-        }
-
-        currentBatchSigs.add(sig);
-        uniqueFormatted.push({
-          id: uniqueFormatted.length + 1,
-          question: cleanedQuestion,
-          options: Array.isArray(q.options) && q.options.length === 4
-            ? q.options.map((opt, oIdx) => {
-                const cleaned = formatCleanHumanText(opt);
-                const letter = ['A', 'B', 'C', 'D'][oIdx];
-                return cleaned.startsWith(`${letter})`) || cleaned.startsWith(`${letter}.`)
-                  ? cleaned
-                  : `${letter}) ${cleaned}`;
-              })
-            : [`A) Option 1`, `B) Option 2`, `C) Option 3`, `D) Option 4`],
-          correctAnswer: (['A', 'B', 'C', 'D'].includes(q.correctAnswer) ? q.correctAnswer : 'A') as 'A' | 'B' | 'C' | 'D',
-          explanation: formatCleanHumanText(q.explanation) || 'Detailed step-by-step solution rationale.',
-          topic: formatCleanHumanText(q.topic) || subjectsText.split(',')[0] || 'Core Subject',
-        });
-      }
-
-      // If any duplicates were filtered or AI generated fewer, top up with non-repeating questions
-      if (uniqueFormatted.length < questionCount) {
-        const remainingNeeded = questionCount - uniqueFormatted.length;
-        const fillQuestions = generateNonRepeatingQuestions(
-          examTitle,
-          subjectsText,
-          remainingNeeded,
-          seenQuestionsRef.current
-        );
-        fillQuestions.forEach((fq) => {
-          const sig = normalizeQuestionSignature(fq.question);
-          currentBatchSigs.add(sig);
-          uniqueFormatted.push({
-            ...fq,
-            id: uniqueFormatted.length + 1,
+        let accepted = 0;
+        try {
+          const res = await providerLayer.generate({
+            toolId: 'test-generator',
+            inputs: { exam: examTitle, subjects: subjectsText, difficulty: difficultyLevel, questionCount: want, seed: `${Date.now()}-${Math.random()}` },
+            prompt: userPrompt,
+            systemInstruction: systemPrompt,
           });
-        });
+          if (res.model === 'toolkit-fallback-engine') {
+            aiUnavailable = true; // the AI server did not answer
+            break;
+          }
+          for (const raw of parseQuestionJson(res.text)) {
+            if (collected.length >= questionCount) break;
+            if (!isValidRawQuestion(raw)) continue;
+            const q = toQuestion(raw, collected.length);
+            if (!q.question || q.question.length < 10) continue;
+            const sig = normalizeQuestionSignature(q.question);
+            if (sigs.has(sig) || seenQuestionsRef.current.has(sig)) continue;
+            sigs.add(sig);
+            collected.push(q);
+            accepted++;
+          }
+        } catch (err) {
+          console.warn('AI batch failed:', err);
+          aiUnavailable = true;
+          break;
+        }
+        if (accepted === 0) noProgress++;
       }
-
-      // Persist newly generated questions
-      recordSeenQuestions(uniqueFormatted);
-
-      setQuestions(uniqueFormatted);
-      setUserAnswers({});
-      
-      // Initialize statuses: Question 0 is 'unanswered' (visited), others 'unvisited'
-      const initStatuses: Record<number, QuestionStatus> = {};
-      uniqueFormatted.forEach((_, idx) => {
-        initStatuses[idx] = idx === 0 ? 'unanswered' : 'unvisited';
-      });
-      setQuestionStatuses(initStatuses);
-
-      setActiveQuestionIdx(0);
-      setSecondsRemaining(timeLimitMins * 60);
-      setTestStartTime(Date.now());
-      setIsTimerRunning(true);
-      setStep('test');
     } catch (err) {
       console.error('Test generation failed:', err);
-      const fallback = generateNonRepeatingQuestions(examTitle, subjectsText, questionCount, seenQuestionsRef.current);
-      recordSeenQuestions(fallback);
-      setQuestions(fallback);
-      setUserAnswers({});
-      const initStatuses: Record<number, QuestionStatus> = {};
-      fallback.forEach((_, idx) => {
-        initStatuses[idx] = idx === 0 ? 'unanswered' : 'unvisited';
-      });
-      setQuestionStatuses(initStatuses);
-      setActiveQuestionIdx(0);
-      setSecondsRemaining(timeLimitMins * 60);
-      setTestStartTime(Date.now());
-      setIsTimerRunning(true);
-      setStep('test');
     }
+
+    // Anything the AI could not provide is topped up from the built-in practice bank (and shown honestly)
+    const aiCount = collected.length;
+    if (collected.length < questionCount) {
+      const seen = new Set<string>(seenQuestionsRef.current);
+      sigs.forEach((sg) => seen.add(sg));
+      generateNonRepeatingQuestions(examTitle, subjectsText, questionCount - collected.length, seen).forEach((fq) => collected.push(fq));
+    }
+    recordSeenQuestions(collected);
+    beginTest(collected, { ai: aiCount, bank: collected.length - aiCount });
   };
 
   // CBT Navigation Handlers
@@ -332,6 +337,7 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
   };
 
   const handleSaveAndNext = () => {
+    commitTime();
     const hasAns = userAnswers[activeQuestionIdx] !== undefined;
     setQuestionStatuses((prev) => ({
       ...prev,
@@ -348,6 +354,7 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
   };
 
   const handleMarkForReview = () => {
+    commitTime();
     const hasAns = userAnswers[activeQuestionIdx] !== undefined;
     setQuestionStatuses((prev) => ({
       ...prev,
@@ -376,14 +383,25 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
   };
 
   const handleJumpToQuestion = (idx: number) => {
+    commitTime();
     setActiveQuestionIdx(idx);
     if (questionStatuses[idx] === 'unvisited') {
       setQuestionStatuses((prev) => ({ ...prev, [idx]: 'unanswered' }));
     }
   };
 
+  actionsRef.current = {
+    select: handleSelectOption,
+    next: handleSaveAndNext,
+    mark: handleMarkForReview,
+    prev: () => {
+      if (activeQuestionIdx > 0) handleJumpToQuestion(activeQuestionIdx - 1);
+    },
+  };
+
   // Submit Test & Calculate Score
   const handleFinalSubmit = () => {
+    commitTime();
     setIsTimerRunning(false);
     setTestEndTime(Date.now());
     setShowSubmitModal(false);
@@ -423,8 +441,68 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
   else if (percentage >= 50) { grade = 'B (Good Pass)'; gradeColor = 'text-amber-500'; }
   else { grade = 'C (Needs Revision)'; gradeColor = 'text-rose-500'; }
 
+  // Topic-by-topic analysis, weak topics and follow-up actions
+  const topicStats = computeTopicStats(questions, userAnswers, timeSpentRef.current);
+  const weakTopicNames = topicStats.filter((t) => t.attempted > 0 && t.accuracy < 60).map((t) => t.topic);
+
+  useEffect(() => {
+    if (step === 'analysis') {
+      if (!resultSavedRef.current && questions.length > 0) {
+        resultSavedRef.current = true;
+        setHistory(
+          saveHistory({
+            id: String(Date.now()),
+            examId: selectedExamId,
+            exam: examTitle,
+            date: Date.now(),
+            score: scoreObtained,
+            maxScore: totalPossibleMarks,
+            percentage,
+            accuracy: accuracyRate,
+            correct: correctCount,
+            total: questions.length,
+          })
+        );
+      }
+    } else {
+      resultSavedRef.current = false;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+
+  const handleRetryMistakes = () => {
+    const redo = questions.filter((q, i) => userAnswers[i] !== q.correctAnswer);
+    if (redo.length === 0) return;
+    const minutes = Math.max(5, Math.ceil((redo.length * timeLimitMins) / Math.max(1, questions.length)));
+    beginTest(redo, generationInfo, minutes);
+  };
+
+  const handlePracticeWeak = () => {
+    const names = weakTopicNames.length > 0 ? weakTopicNames : topicStats.slice(0, 2).map((t) => t.topic);
+    setSubjectsText(names.join(', '));
+    setSourceMode('ai');
+    setConfigNotice(`Your weakest topics are filled in: ${names.join(', ')}. Press Generate to practise them.`);
+    setStep('config');
+  };
+
+  const handleShareResult = async () => {
+    const text = buildShareText(examTitle, scoreObtained, totalPossibleMarks, percentage, accuracyRate);
+    const url = `${window.location.origin}/study-tools/test-generator?exam=${encodeURIComponent(selectedExamId)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${examTitle} mock test result`, text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      setShareNotice('Copied. Paste it in WhatsApp, Telegram or Instagram.');
+    } catch {
+      setShareNotice('Sharing was cancelled or is not available on this device.');
+    }
+  };
+
   // PDF Export Generators
   const handleDownloadQuestionPaperPdf = async () => {
+    const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
     const pdfDoc = await PDFDocument.create();
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
@@ -486,6 +564,7 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
   };
 
   const handleDownloadReportCardPdf = async () => {
+    const { PDFDocument, rgb, StandardFonts } = await import('pdf-lib');
     const pdfDoc = await PDFDocument.create();
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
@@ -546,6 +625,50 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
 
   return (
     <div className="space-y-6">
+
+      {(step === 'test' || step === 'analysis') && generationInfo.bank > 0 && (
+        <div role="status" className="rounded-2xl border border-amber-300/60 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
+          {generationInfo.ai === 0
+            ? 'The AI service was busy or unavailable, so this test uses questions from our built-in practice bank.'
+            : `${generationInfo.ai} questions were written by AI and ${generationInfo.bank} come from our practice bank because the AI could not finish the set.`}{' '}
+          Try again in a few minutes for a fully AI-written test.
+        </div>
+      )}
+      {step === 'test' && (
+        <p className="text-xs text-slate-500 dark:text-slate-400">Shortcuts: press A, B, C or D to answer, N for next, M to mark for review, P for previous.</p>
+      )}
+
+      {step === 'config' && (configNotice || history.length > 0) && (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+          {configNotice && (
+            <p role="status" className="text-sm font-semibold text-[#5B4BDB] dark:text-[#B3A9FF]">
+              {configNotice}
+            </p>
+          )}
+          {history.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <HistoryIcon className="w-4 h-4 text-[#5B4BDB]" /> Your recent tests
+                <span className="ml-auto text-xs font-semibold text-slate-500">Best: {Math.max(...history.map((h) => h.percentage))}%</span>
+              </h3>
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+                {history.slice(0, 5).map((h) => (
+                  <li key={h.id} className="py-2 flex items-center justify-between gap-3 text-sm">
+                    <span className="min-w-0">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 truncate block">{h.exam}</span>
+                      <span className="text-xs text-slate-500">{new Date(h.date).toLocaleDateString()} · {h.correct}/{h.total} correct · {h.accuracy}% accuracy</span>
+                    </span>
+                    <span className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${h.percentage >= 70 ? 'bg-emerald-100 text-emerald-700' : h.percentage >= 50 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'}`}>
+                      {h.percentage}%
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-slate-500">Saved only in this browser.</p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* STEP 1: CONFIGURATION WIZARD */}
       {step === 'config' && (
@@ -1143,6 +1266,60 @@ CRITICAL: Return ONLY a valid JSON array of objects with NO additional markdown 
                 <div className="text-[11px] font-bold text-amber-600 dark:text-amber-300">~{avgTimePerQuestionSec}s per question</div>
               </div>
             </div>
+          </div>
+
+          {/* Topic analysis and next steps */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+            <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <TrendIcon className="w-5 h-5 text-[#5B4BDB]" /> Topic by topic
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs uppercase tracking-wider text-slate-500">
+                    <th className="py-2 pr-3 font-bold">Topic</th>
+                    <th className="py-2 pr-3 font-bold">Correct</th>
+                    <th className="py-2 pr-3 font-bold min-w-32">Accuracy</th>
+                    <th className="py-2 font-bold">Avg time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {topicStats.map((t) => (
+                    <tr key={t.topic}>
+                      <td className="py-2.5 pr-3 font-semibold text-slate-900 dark:text-slate-100">{t.topic}</td>
+                      <td className="py-2.5 pr-3 text-slate-600 dark:text-slate-300">{t.correct}/{t.total}</td>
+                      <td className="py-2.5 pr-3">
+                        <div className="flex items-center gap-2">
+                          <div className="h-2 flex-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div className={`h-full ${t.attempted === 0 ? 'bg-slate-300' : t.accuracy >= 70 ? 'bg-emerald-500' : t.accuracy >= 50 ? 'bg-amber-500' : 'bg-rose-500'}`} style={{ width: `${t.attempted === 0 ? 4 : Math.max(4, t.accuracy)}%` }} />
+                          </div>
+                          <span className="w-10 text-xs text-slate-500">{t.attempted === 0 ? '-' : `${t.accuracy}%`}</span>
+                        </div>
+                      </td>
+                      <td className="py-2.5 text-slate-600 dark:text-slate-300">{t.avgSec}s</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {weakTopicNames.length > 0 && (
+              <p className="text-sm text-rose-600 dark:text-rose-400 font-semibold">Needs work: {weakTopicNames.join(', ')}</p>
+            )}
+            <div className="flex flex-wrap gap-3">
+              {incorrectCount + unattemptedCount > 0 && (
+                <button onClick={handleRetryMistakes} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl bg-[#15123A] text-white text-sm font-bold hover:bg-[#221E5A] transition">
+                  <RepeatIcon className="w-4 h-4" /> Retry my mistakes ({incorrectCount + unattemptedCount})
+                </button>
+              )}
+              <button onClick={handlePracticeWeak} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-[#8B7CFF] transition">
+                <Target className="w-4 h-4" /> Practise weak topics
+              </button>
+              <button onClick={handleShareResult} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-800 dark:text-slate-100 hover:border-[#8B7CFF] transition">
+                <ShareIcon className="w-4 h-4" /> Share result
+              </button>
+            </div>
+            {shareNotice && <p role="status" className="text-xs text-slate-500">{shareNotice}</p>}
+            <p className="text-xs text-slate-500">AI can make mistakes in questions and answer keys. If an answer looks wrong, check it with your textbook or teacher.</p>
           </div>
 
           {/* Detailed Solution Key & Rationale */}

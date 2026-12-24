@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import {
   CalculatorDefinition,
   CalculationResult,
@@ -15,7 +15,8 @@ import { CourseListInput } from './components/inputs/CourseListInput';
 import { ResultsCard } from './components/display/ResultsCard';
 import { FormulaDisplay } from './components/display/FormulaDisplay';
 import { CalculationSteps } from './components/display/CalculationSteps';
-import { CalculatorChart } from './components/display/CalculatorChart';
+// The chart library (recharts) is large, so it is only downloaded when a calculator actually shows a chart
+const CalculatorChart = lazy(() => import('./components/display/CalculatorChart').then((m) => ({ default: m.CalculatorChart })));
 import { CalculationHistory } from './components/display/CalculationHistory';
 import { CalculatorActions } from './components/display/CalculatorActions';
 import { BlogSuggestionsWidget } from './components/display/BlogSuggestionsWidget';
@@ -313,7 +314,11 @@ export const CalculatorEngine: React.FC<CalculatorEngineProps> = ({ definition }
       </div>
 
       {/* Visual Chart Section if available */}
-      {result?.chart && <CalculatorChart chart={result.chart} />}
+      {result?.chart && (
+        <Suspense fallback={<div className="h-64 rounded-2xl bg-slate-100 dark:bg-slate-800 animate-pulse" />}>
+          <CalculatorChart chart={result.chart} />
+        </Suspense>
+      )}
 
       {/* Step-by-step calculation solution */}
       {result?.steps && <CalculationSteps steps={result.steps} />}

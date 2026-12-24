@@ -33,7 +33,7 @@ export class GlossaryRegistryEngine {
       fullDefinition: 'Developed by Francesco Cirillo in the late 1980s, the Pomodoro Technique uses a timer to break study sessions into intervals (traditionally 25 minutes in length), separated by short breaks. This structure leverages cognitive focus cycles and prevents mental fatigue.',
       formula: '1 Pomodoro Cycle = 25m Focus + 5m Short Break | 4 Cycles = 1 Long Break (15-30m)',
       exampleUsage: 'During finals week, Alex completed 8 Pomodoro cycles to review 4 chapters of Organic Chemistry without feeling burnout.',
-      relatedToolIds: ['pomodoro-timer', 'flashcard-creator'],
+      relatedToolIds: ['pomodoro-timer', 'flashcard-maker'],
       relatedTermIds: ['term-active-recall', 'term-spaced-repetition'],
       faqs: [
         {
@@ -69,7 +69,7 @@ export class GlossaryRegistryEngine {
       fullDefinition: 'Active recall involves retrieving information from memory through testing or questioning rather than passively re-reading notes or textbooks. Research consistently proves active recall produces stronger neural connections and long-term retention.',
       formula: 'Information Input -> Question Prompt -> Active Retrieval from Memory -> Self-Correction',
       exampleUsage: 'Instead of re-reading Chapter 4, Sarah used flashcard prompts to practice active recall before her midterm.',
-      relatedToolIds: ['flashcard-creator', 'pomodoro-timer'],
+      relatedToolIds: ['flashcard-maker', 'pomodoro-timer'],
       relatedTermIds: ['term-pomodoro', 'term-spaced-repetition'],
     },
   ];

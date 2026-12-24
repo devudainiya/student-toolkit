@@ -7,7 +7,7 @@ import { WritingToolSpec } from '../../../engine/writing/types';
 export const wordCounterSpec: WritingToolSpec = {
   id: 'word-counter',
   slug: 'word-counter',
-  name: 'Academic Word & Readability Counter',
+  name: 'Word Counter & Readability Checker',
   category: 'writing-tools',
   shortDescription: 'Count words, characters, sentences, paragraphs, reading time, and Flesch-Kincaid grade level.',
   iconName: 'FileText',

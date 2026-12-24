@@ -4,7 +4,7 @@ import { useSearch } from '../../context/SearchContext';
 import { CATEGORY_LIST } from '../../config/categories';
 import { toolRegistry } from '../../tools';
 import { Search, X, Command, Sparkles, ArrowRight, Clock, Trash2, Key } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../../lib/icons';
 
 export const SearchModal: React.FC = () => {
   const {

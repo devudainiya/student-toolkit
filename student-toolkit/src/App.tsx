@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AdminProvider, useAdmin } from './context/AdminContext';
 import { SearchProvider } from './context/SearchContext';
@@ -10,37 +10,63 @@ import { DefaultLayout } from './layouts/DefaultLayout';
 import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { UserDashboardPage } from './pages/UserDashboardPage';
-import { AdminPage } from './pages/AdminPage';
-import { SearchPage } from './pages/SearchPage';
-import { BlogPage } from './pages/BlogPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
-import { BlogAuthorPage } from './pages/BlogAuthorPage';
-import { BlogTagPage } from './pages/BlogTagPage';
-import { TrendingArticlesPage } from './pages/TrendingArticlesPage';
-import { PopularArticlesPage } from './pages/PopularArticlesPage';
-import { NewestArticlesPage } from './pages/NewestArticlesPage';
-import { ToolCollectionsPage } from './pages/ToolCollectionsPage';
-import { CollectionDetailPage } from './pages/CollectionDetailPage';
-import { ToolComparisonsPage } from './pages/ToolComparisonsPage';
-import { ComparisonDetailPage } from './pages/ComparisonDetailPage';
-import { DesignSystemShowcasePage } from './pages/DesignSystemShowcasePage';
-import { HTMLSitemapPage } from './pages/HTMLSitemapPage';
-import { SEOEnginePage } from './pages/SEOEnginePage';
-import { PricingPage } from './pages/PricingPage';
-import { TemplateMarketplacePage } from './pages/TemplateMarketplacePage';
-import { GlossaryPage } from './pages/GlossaryPage';
-import { HowToPage } from './pages/HowToPage';
-import { BestToolsPage } from './pages/BestToolsPage';
-import { AlternativesPage } from './pages/AlternativesPage';
-import { DeveloperPage } from './pages/DeveloperPage';
+const UserDashboardPage = lazyPage(() => import('./pages/UserDashboardPage'), 'UserDashboardPage');
+const AdminPage = lazyPage(() => import('./pages/AdminPage'), 'AdminPage');
+const SearchPage = lazyPage(() => import('./pages/SearchPage'), 'SearchPage');
+const BlogPage = lazyPage(() => import('./pages/BlogPage'), 'BlogPage');
+const ArticleDetailPage = lazyPage(() => import('./pages/ArticleDetailPage'), 'ArticleDetailPage');
+const BlogAuthorPage = lazyPage(() => import('./pages/BlogAuthorPage'), 'BlogAuthorPage');
+const BlogTagPage = lazyPage(() => import('./pages/BlogTagPage'), 'BlogTagPage');
+const TrendingArticlesPage = lazyPage(() => import('./pages/TrendingArticlesPage'), 'TrendingArticlesPage');
+const PopularArticlesPage = lazyPage(() => import('./pages/PopularArticlesPage'), 'PopularArticlesPage');
+const NewestArticlesPage = lazyPage(() => import('./pages/NewestArticlesPage'), 'NewestArticlesPage');
+const ToolCollectionsPage = lazyPage(() => import('./pages/ToolCollectionsPage'), 'ToolCollectionsPage');
+const CollectionDetailPage = lazyPage(() => import('./pages/CollectionDetailPage'), 'CollectionDetailPage');
+const ToolComparisonsPage = lazyPage(() => import('./pages/ToolComparisonsPage'), 'ToolComparisonsPage');
+const ComparisonDetailPage = lazyPage(() => import('./pages/ComparisonDetailPage'), 'ComparisonDetailPage');
+const DesignSystemShowcasePage = lazyPage(() => import('./pages/DesignSystemShowcasePage'), 'DesignSystemShowcasePage');
+const HTMLSitemapPage = lazyPage(() => import('./pages/HTMLSitemapPage'), 'HTMLSitemapPage');
+const SEOEnginePage = lazyPage(() => import('./pages/SEOEnginePage'), 'SEOEnginePage');
+const PricingPage = lazyPage(() => import('./pages/PricingPage'), 'PricingPage');
+const TemplateMarketplacePage = lazyPage(() => import('./pages/TemplateMarketplacePage'), 'TemplateMarketplacePage');
+const GlossaryPage = lazyPage(() => import('./pages/GlossaryPage'), 'GlossaryPage');
+const HowToPage = lazyPage(() => import('./pages/HowToPage'), 'HowToPage');
+const BestToolsPage = lazyPage(() => import('./pages/BestToolsPage'), 'BestToolsPage');
+const AlternativesPage = lazyPage(() => import('./pages/AlternativesPage'), 'AlternativesPage');
+const DeveloperPage = lazyPage(() => import('./pages/DeveloperPage'), 'DeveloperPage');
 import { NotFoundPage } from './pages/NotFoundPage';
-import { ServerErrorPage } from './pages/ServerErrorPage';
+const ServerErrorPage = lazyPage(() => import('./pages/ServerErrorPage'), 'ServerErrorPage');
 import { MaintenancePage } from './pages/MaintenancePage';
-import { OfflinePage } from './pages/OfflinePage';
+const OfflinePage = lazyPage(() => import('./pages/OfflinePage'), 'OfflinePage');
+
+import { PageSkeleton } from './components/layout/PageSkeleton';
+import { CookieBanner } from './components/common/CookieBanner';
+import { trackPageView } from './lib/analytics';
 
 // Import tool registry self-initialization
 import './tools';
+
+// Pages other than the home, category and tool pages are downloaded only when someone opens them (keeps the first load small)
+function lazyPage<T extends Record<string, any>>(loader: () => Promise<T>, name: keyof T) {
+  return lazy(async () => ({ default: (await loader())[name] as React.ComponentType }));
+}
+const PrivacyPage = lazyPage(() => import('./pages/LegalPages'), 'PrivacyPage');
+const TermsPage = lazyPage(() => import('./pages/LegalPages'), 'TermsPage');
+const AboutPage = lazyPage(() => import('./pages/LegalPages'), 'AboutPage');
+const ContactPage = lazyPage(() => import('./pages/LegalPages'), 'ContactPage');
+const CookieSettingsPage = lazyPage(() => import('./pages/LegalPages'), 'CookieSettingsPage');
+const MockTestHubPage = lazyPage(() => import('./pages/MockTestPages'), 'MockTestHubPage');
+const MockExamPage = lazyPage(() => import('./pages/MockTestPages'), 'MockExamPage');
+
+/** On every page change: jump to the top and (only if the visitor agreed to analytics) record a page view. */
+const RouteEffects: React.FC = () => {
+  const { pathname, search, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+    trackPageView(pathname + search, document.title);
+  }, [pathname, search, hash]);
+  return null;
+};
 
 const AppContent: React.FC = () => {
   const { siteSettings } = useAdmin();
@@ -51,7 +77,16 @@ const AppContent: React.FC = () => {
 
   return (
     <DefaultLayout>
+      <RouteEffects />
+      <Suspense fallback={<PageSkeleton />}>
       <Routes>
+        <Route path="/mock-test" element={<MockTestHubPage />} />
+        <Route path="/mock-test/:examSlug" element={<MockExamPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/cookie-settings" element={<CookieSettingsPage />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/search" element={<SearchPage />} />
 
@@ -116,6 +151,8 @@ const AppContent: React.FC = () => {
         {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
+      <CookieBanner />
     </DefaultLayout>
   );
 };

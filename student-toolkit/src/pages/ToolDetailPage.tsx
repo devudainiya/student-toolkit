@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { TOOL_REDIRECTS } from '../config/redirects';
 import { toolRegistry } from '../registry/ToolRegistry';
 import { categoryRegistry } from '../registry/CategoryRegistry';
 import { seoRegistry } from '../registry/SEORegistry';
@@ -14,8 +15,9 @@ import { addRecentTool } from '../lib/storage';
 import { motion } from 'motion/react';
 import { GlobalToolBar } from '../components/common/GlobalToolBar';
 import { Reveal } from '../components/home/motion';
+import { AdSlot } from '../components/common/AdSlot';
 import { Clock, CheckCircle, ShieldCheck, Sparkles, ArrowRight, ExternalLink } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../lib/icons';
 
 export const ToolDetailPage: React.FC = () => {
   const { categorySlug, toolSlug, slug } = useParams<{
@@ -35,6 +37,9 @@ export const ToolDetailPage: React.FC = () => {
   }, [toolDefinition]);
 
   if (!toolDefinition) {
+    // Old address of a tool that was merged or removed: send the visitor to its replacement
+    const moved = TOOL_REDIRECTS[`/${categorySlug}/${activeSlug}`];
+    if (moved) return <Navigate to={moved} replace />;
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">Tool Not Found</h1>
@@ -93,7 +98,7 @@ export const ToolDetailPage: React.FC = () => {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative isolate overflow-hidden rounded-3xl bg-[#15123A] text-[#F7F5FF] px-6 py-8 sm:px-10 sm:py-10"
+        className="relative isolate overflow-hidden rounded-3xl bg-[#15123A] text-[#F7F5FF] px-5 py-5 sm:px-8 sm:py-6"
       >
         {/* Decorative orbit (pure CSS, no animation library cost) */}
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(139,124,255,0.35),transparent_68%)]" />
@@ -103,8 +108,8 @@ export const ToolDetailPage: React.FC = () => {
         </div>
 
         <div className="relative flex flex-col sm:flex-row sm:items-start gap-5 max-w-3xl">
-          <div className="w-14 h-14 shrink-0 rounded-2xl bg-white/10 border border-white/15 text-[#FFC42E] flex items-center justify-center">
-            <IconComp className="w-7 h-7" />
+          <div className="hidden sm:flex w-12 h-12 shrink-0 rounded-2xl bg-white/10 border border-white/15 text-[#FFC42E] items-center justify-center">
+            <IconComp className="w-6 h-6" />
           </div>
           <div className="space-y-3 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
@@ -119,7 +124,7 @@ export const ToolDetailPage: React.FC = () => {
                 <Clock className="w-3 h-3" /> {config.estimatedTime || 'Instant'}
               </span>
             </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">{config.name}</h1>
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.1]">{config.name}</h1>
             <p className="text-sm sm:text-base text-[#D8D3F5] leading-relaxed">{config.shortDescription}</p>
             <p className="text-xs sm:text-sm text-[#BDB6EC] flex items-start gap-2 pt-1">
               {isAi ? <Sparkles className="w-4 h-4 mt-0.5 shrink-0 text-[#FFC42E]" /> : <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0 text-[#36D1C4]" />}
@@ -140,6 +145,8 @@ export const ToolDetailPage: React.FC = () => {
         <GlobalToolBar toolId={config.id} toolName={config.name} category={config.category} />
         <ToolLoader toolDefinition={toolDefinition} />
       </section>
+
+      <AdSlot name="inline" />
 
       {/* Guide + sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -171,6 +178,7 @@ export const ToolDetailPage: React.FC = () => {
         </div>
 
         <aside className="space-y-6">
+          <AdSlot name="sidebar" />
           <Reveal>
             <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">About this tool</h2>
@@ -230,6 +238,8 @@ export const ToolDetailPage: React.FC = () => {
           )}
         </aside>
       </div>
+
+      <AdSlot name="bottom" />
 
       {/* More tools in this category */}
       {relatedTools.length > 0 && (

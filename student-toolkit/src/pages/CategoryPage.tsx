@@ -7,9 +7,10 @@ import { ToolCard } from '../components/common/ToolCard';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { SEOHead } from '../components/common/SEOHead';
 import { Reveal } from '../components/home/motion';
+import { AdSlot } from '../components/common/AdSlot';
 import { useSearch } from '../context/SearchContext';
 import { SITE_CONFIG } from '../config/siteConfig';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../lib/icons';
 import { Search, ArrowRight, X } from 'lucide-react';
 
 export const CategoryPage: React.FC = () => {
@@ -184,6 +185,8 @@ export const CategoryPage: React.FC = () => {
           </div>
         )}
       </section>
+
+      <AdSlot name="inline" />
 
       {/* Other categories */}
       <Reveal>

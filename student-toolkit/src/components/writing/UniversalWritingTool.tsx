@@ -34,7 +34,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { FAQSection } from '../common/FAQSection';
-import { AdPlaceholder } from '../common/AdPlaceholder';
 import { Link } from 'react-router-dom';
 
 export interface UniversalWritingToolProps {
@@ -405,13 +404,13 @@ export const UniversalWritingTool: React.FC<UniversalWritingToolProps> = ({ spec
         {spec.options && spec.options.length > 0 && (
           <div className="pt-2 flex flex-wrap items-center gap-4 bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800/80">
             {spec.options.map((opt) => (
-              <div key={opt.id} className="flex items-center gap-2 text-xs font-semibold">
+              <div key={opt.id} className="flex flex-wrap items-center gap-2 text-xs font-semibold max-w-full">
                 <label className="text-slate-700 dark:text-slate-300">{opt.label}:</label>
                 {opt.type === 'select' && opt.options ? (
                   <select
                     value={optionsState[opt.id]}
                     onChange={(e) => handleOptionChange(opt.id, e.target.value)}
-                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-hidden"
+                    className="max-w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-hidden"
                   >
                     {opt.options.map((o) => (
                       <option key={o.value} value={o.value}>
@@ -674,7 +673,6 @@ export const UniversalWritingTool: React.FC<UniversalWritingToolProps> = ({ spec
       </div>
 
       {/* Ads Banner Placeholder */}
-      <AdPlaceholder placement="content_bottom" format="banner" />
 
       {/* Automatic FAQs */}
       {spec.faqs && spec.faqs.length > 0 && (

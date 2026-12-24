@@ -61,6 +61,15 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
             All Tools
           </Link>
 
+          <Link
+            to="/mock-test"
+            className={`hover:text-blue-600 dark:hover:text-blue-400 transition ${
+              location.pathname.startsWith('/mock-test') ? 'text-blue-600 dark:text-blue-400 font-bold' : ''
+            }`}
+          >
+            Mock Tests
+          </Link>
+
           {/* Mega Menu Dropdown */}
           <div
             className="relative"
@@ -137,6 +146,20 @@ export const Header: React.FC<HeaderProps> = ({ showRibbon = true }) => {
             className="block py-2 text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400"
           >
             All Tools
+          </Link>
+          <Link
+            to="/mock-test"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400"
+          >
+            Mock Tests
+          </Link>
+          <Link
+            to="/blog"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400"
+          >
+            Study Guides
           </Link>
           <div className="space-y-1 pl-2">
             <span className="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">Categories</span>

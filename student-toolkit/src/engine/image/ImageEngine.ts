@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import {
   ImageProcessingPipelineConfig,
   ProcessedImageResult,
@@ -408,6 +407,7 @@ export class ReusableImageEngine {
    * Package all batch outputs into a single downloadable ZIP archive
    */
   public async createZipFromResults(results: ProcessedImageResult[]): Promise<Blob> {
+    const JSZip = (await import('jszip')).default;
     const zip = new JSZip();
     results.forEach((res, index) => {
       const name = res.fileName || `image_${index + 1}.${res.format}`;

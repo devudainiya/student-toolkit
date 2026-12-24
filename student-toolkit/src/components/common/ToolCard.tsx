@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { RegisteredTool } from '../../tools';
 import { CATEGORIES } from '../../config/categories';
 import { Clock, ArrowUpRight, Sparkles, Star } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../../lib/icons';
 
 interface ToolCardProps {
   tool: RegisteredTool;

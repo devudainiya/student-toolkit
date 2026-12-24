@@ -1,5 +1,4 @@
-import { PDFDocument, degrees, rgb, StandardFonts, PageSizes } from 'pdf-lib';
-import JSZip from 'jszip';
+import type { PDFDocument } from 'pdf-lib'; // type only: the library itself is loaded on demand inside each function
 import { PdfPageItem } from '../types';
 
 /**
@@ -33,6 +32,7 @@ export const inspectPdfFile = async (
   file: File,
   password?: string
 ): Promise<{ pageCount: number; isEncrypted: boolean; dimensions: Array<{ width: number; height: number }> }> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   const buffer = await readFileAsArrayBuffer(file);
   try {
     const pdfDoc = await PDFDocument.load(buffer, {
@@ -71,6 +71,7 @@ export const mergePdfDocuments = async (
   customPages?: PdfPageItem[],
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(10, 'Initializing PDF merger...');
   const mergedPdf = await PDFDocument.create();
 
@@ -132,6 +133,7 @@ export const splitPdfDocument = async (
   options: { rangeStr?: string; selectedPages?: number[]; password?: string },
   onProgress?: (percent: number, msg: string) => void
 ): Promise<{ blob: Blob; filename: string; isZip: boolean }> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(10, 'Loading PDF document for splitting...');
   const buffer = await readFileAsArrayBuffer(file);
   const srcDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -140,6 +142,7 @@ export const splitPdfDocument = async (
   const baseName = file.name.replace(/\.pdf$/i, '');
 
   if (mode === 'all') {
+    const JSZip = (await import('jszip')).default;
     const zip = new JSZip();
     for (let i = 0; i < totalPages; i++) {
       if (onProgress) {
@@ -219,6 +222,7 @@ export const compressPdfDocument = async (
   password?: string,
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(15, 'Reading PDF streams...');
   const buffer = await readFileAsArrayBuffer(file);
   const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -245,6 +249,7 @@ export const rotatePdfDocument = async (
   password?: string,
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(20, 'Loading PDF for rotation...');
   const buffer = await readFileAsArrayBuffer(file);
   const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -281,6 +286,7 @@ export const watermarkPdfDocument = async (
   password?: string,
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(15, 'Loading document for watermarking...');
   const buffer = await readFileAsArrayBuffer(file);
   const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -372,6 +378,7 @@ export const lockPdfDocument = async (
   ownerPassword?: string,
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(20, 'Loading PDF for encryption...');
   const buffer = await readFileAsArrayBuffer(file);
   const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -407,6 +414,7 @@ export const unlockPdfDocument = async (
   password: string,
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(20, 'Authenticating PDF password...');
   const buffer = await readFileAsArrayBuffer(file);
 
@@ -432,6 +440,7 @@ export const imagesToPdfDocument = async (
   },
   onProgress?: (percent: number, msg: string) => void
 ): Promise<Blob> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(10, 'Initializing PDF from images...');
   const pdfDoc = await PDFDocument.create();
   const margin = options.margin !== undefined ? options.margin : 20;
@@ -500,6 +509,7 @@ export const pdfToJpgConverter = async (
   password?: string,
   onProgress?: (percent: number, msg: string) => void
 ): Promise<{ blob: Blob; filename: string; isZip: boolean; images: Array<{ name: string; url: string }> }> => {
+  const { PDFDocument, degrees, rgb, StandardFonts, PageSizes } = await import('pdf-lib');
   if (onProgress) onProgress(15, 'Parsing PDF document for rasterization...');
   const buffer = await readFileAsArrayBuffer(file);
   const pdfDoc = await PDFDocument.load(buffer, { ignoreEncryption: true });
@@ -570,6 +580,7 @@ export const pdfToJpgConverter = async (
   } else {
     // Multiple pages -> create ZIP archive
     if (onProgress) onProgress(95, 'Bundling page images into ZIP package...');
+    const JSZip = (await import('jszip')).default;
     const zip = new JSZip();
     images.forEach((img) => zip.file(img.name, img.blob));
     const zipBlob = await zip.generateAsync({ type: 'blob' });

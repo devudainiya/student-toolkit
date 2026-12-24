@@ -13,8 +13,7 @@ import { ReadingProgressBar } from '../components/blog/ReadingProgressBar';
 import { ArticleHero } from '../components/blog/ArticleHero';
 import { TableOfContents } from '../components/blog/TableOfContents';
 import { AuthorBox } from '../components/blog/AuthorBox';
-import { CommentsArchitecture } from '../components/blog/CommentsArchitecture';
-import { NewsletterBox } from '../components/blog/NewsletterBox';
+import { AdSlot } from '../components/common/AdSlot';
 import { HighConvertingCTA } from '../components/blog/HighConvertingCTA';
 import { ArrowRight, BookOpen, ExternalLink, Tag } from 'lucide-react';
 import { toolRegistry } from '../registry/ToolRegistry';
@@ -154,10 +153,9 @@ export const ArticleDetailPage: React.FC = () => {
           <AuthorBox author={article.author} />
 
           {/* Academic Discussion / Comments Architecture */}
-          <CommentsArchitecture articleId={article.id} initialComments={article.comments} />
 
           {/* Weekly High-Yield Newsletter Box */}
-          <NewsletterBox />
+          <AdSlot name="inline" />
         </main>
 
         {/* Sticky Sidebar Column */}

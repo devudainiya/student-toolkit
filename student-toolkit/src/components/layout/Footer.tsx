@@ -178,12 +178,12 @@ export const Footer: React.FC = () => {
         {/* Col 5: Platform & Programmatic SEO */}
         <div className="md:col-span-2 space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
-            Platform &amp; Growth
+            Learn &amp; Practise
           </h4>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link to="/templates" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
-                Digital Templates
+              <Link to="/mock-test" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                AI Mock Tests
               </Link>
             </li>
             <li>
@@ -206,16 +206,6 @@ export const Footer: React.FC = () => {
                 EdTech Glossary
               </Link>
             </li>
-            <li>
-              <Link to="/developer" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
-                Developer API
-              </Link>
-            </li>
-            <li>
-              <Link to="/html-sitemap" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
-                HTML Sitemap
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -232,21 +222,11 @@ export const Footer: React.FC = () => {
           <div className="flex flex-wrap items-center gap-6">
             <Link to="/privacy" className="hover:text-slate-900 dark:hover:text-slate-300 transition">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-slate-900 dark:hover:text-slate-300 transition">Terms of Service</Link>
-            <Link to="/security" className="hover:text-slate-900 dark:hover:text-slate-300 transition">Security</Link>
+            <Link to="/about" className="hover:text-slate-900 dark:hover:text-slate-300 transition">About</Link>
+            <Link to="/contact" className="hover:text-slate-900 dark:hover:text-slate-300 transition">Contact</Link>
             <Link to="/cookie-settings" className="hover:text-slate-900 dark:hover:text-slate-300 transition">Cookie Settings</Link>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 transition">
-              <Twitter className="w-4 h-4" />
-            </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" className="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 transition">
-              <Github className="w-4 h-4" />
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 transition">
-              <Linkedin className="w-4 h-4" />
-            </a>
-          </div>
 
         </div>
       </div>

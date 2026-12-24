@@ -2,14 +2,16 @@ import { SiteSettings, AdminFeatureToggle, AdUnitConfig } from '../types/index.t
 
 export const SITE_CONFIG: SiteSettings = {
   siteName: 'PadhakuKit',
-  domain: 'https://studenttoolkit.app',
+  // Fallback only. Pages use the address they are actually served from (see SEOHead and the server).
+  domain: 'https://padhakukit.com',
   titleSuffix: ' | PadhakuKit SaaS',
   maintenanceMode: false,
   enableAds: true,
   enableAiFeatures: true,
-  ga4TrackingId: 'G-STUDENTTOOLKIT2026',
-  googleAdsenseClient: 'ca-pub-9988776655443322',
-  supportEmail: 'support@studenttoolkit.app',
+  // Analytics and AdSense ids are set as Render environment variables (GA_MEASUREMENT_ID, ADSENSE_CLIENT), not here.
+  ga4TrackingId: '',
+  googleAdsenseClient: '',
+  supportEmail: 'hello@padhakukit.com', // create this mailbox after you buy the domain, or change it here
 };
 
 export const INITIAL_FEATURE_TOGGLES: AdminFeatureToggle[] = [

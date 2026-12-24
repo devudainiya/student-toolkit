@@ -6,7 +6,7 @@ import { SearchModal } from '../components/common/SearchModal';
 import { RegisteredTool } from '../tools';
 import { ToolCategory } from '../types';
 import { Search, Grid } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../lib/icons';
 import { ToolCard } from '../components/common/ToolCard';
 import { FAQSection } from '../components/common/FAQSection';
 

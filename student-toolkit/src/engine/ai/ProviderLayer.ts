@@ -79,37 +79,8 @@ export class ProviderLayer {
   private generateFallbackResponse(toolId: string, prompt: string, inputs: Record<string, any>): string {
     const topic = inputs.topic || inputs.subject || inputs.text || 'Academic Subject';
 
-    return `### Academic Synthesis Report: ${topic}
-
-#### 1. Executive Summary & Overview
-This output was generated using the **PadhakuKit Intelligent Synthesis Engine**. Below is a comprehensive breakdown tailored for study, revision, and academic productivity.
-
-- **Primary Subject**: ${topic}
-- **Analysis Focus**: Structural rigor, clarity, and key concept highlights.
-
----
-
-#### 2. Core Key Findings & Arguments
-
-1. **Foundational Concept**:
-   Understanding **${topic}** requires analyzing core underlying principles, historical context, and practical applications.
-   
-2. **Critical Analysis**:
-   - High-impact evidence and logical structure build the cornerstone of academic argumentation.
-   - Comparative perspectives ensure a well-rounded academic methodology.
-
-3. **Key Takeaway**:
-   Consistency in structural outline, clear terminology, and methodical citations maximize study effectiveness and retention.
-
----
-
-#### 3. Recommended Practical Steps
-- Review primary source documents and lecture notes to complement this outline.
-- Utilize flashcards and active recall testing for self-assessment.
-- Structure revision schedules around key milestone topics.
-
----
-*Note: Connect your Gemini API Key in Settings > Secrets for live dynamic real-time web AI generation.*`;
+    // Honest message: never present a made-up template as if the AI had answered
+    return `### The AI service is not available right now\n\nWe could not reach the AI service for "${String(topic).slice(0, 80)}". This is usually temporary: the free AI quota may be busy or used up.\n\n- Please wait a minute and try again.\n- Your text has not been lost: it is still in the box above.`;
   }
 }
 

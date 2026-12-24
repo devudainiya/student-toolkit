@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CATEGORY_LIST } from '../../config/categories';
 import { toolRegistry } from '../../tools';
 import { Search, Sparkles, ArrowRight, Grid, Zap, Shield, BookOpen } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { LucideIcons } from '../../lib/icons';
 
 export interface MegaMenuProps {
   onClose: () => void;

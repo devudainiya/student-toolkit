@@ -115,7 +115,7 @@ const DEMO_REGISTERED_USER: UserProfile = {
   bio: 'Computer Science Major | Junior Year',
   createdAt: '2026-01-15',
   preferences: DEFAULT_PREFERENCES,
-  favoriteToolIds: ['cgpa-calculator', 'pomodoro-timer', 'flashcard-creator', 'word-counter', 'ai-essay-outliner'],
+  favoriteToolIds: ['cgpa-calculator', 'pomodoro-timer', 'flashcard-maker', 'word-counter', 'ai-essay-outliner'],
   savedTools: [
     {
       id: 'saved-1',
