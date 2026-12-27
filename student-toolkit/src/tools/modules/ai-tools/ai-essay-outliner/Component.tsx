@@ -14,9 +14,13 @@ export const AiEssayOutlinerComponent: React.FC = () => {
     setLoading(true);
     setError('');
     
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 25000);
+
     try {
       const response = await fetch('/api/ai/generate', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt: `Generate a comprehensive academic essay outline for the topic: "${topic}". 
@@ -39,9 +43,14 @@ Please include:
 
       setOutlineResult(data.text);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to connect to AI server';
-      setError(msg);
+      if (err instanceof Error && err.name === 'AbortError') {
+        setError('The AI request took too long. Please try again in a moment.');
+      } else {
+        const msg = err instanceof Error ? err.message : 'Failed to connect to AI server';
+        setError(msg);
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   };

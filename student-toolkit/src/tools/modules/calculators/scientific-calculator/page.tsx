@@ -78,26 +78,42 @@ export const ScientificCalculatorPage: React.FC = () => {
   };
 
   const handleEquals = () => {
-    try {
-      const fullExpr = `${equation}${display}`;
-      // Clean expression safely for math evaluation
-      const safeExpr = fullExpr
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/π/g, 'Math.PI')
-        .replace(/e/g, 'Math.E');
+    const fullExpr = `${equation}${display}`.trim();
+    const operationMatch = equation.match(/^\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*([+*/-])\s*$/);
 
-      // Basic safe evaluator
-      const res = Function(`"use strict"; return (${safeExpr})`)();
-      const strRes = String(Number(res.toFixed(8)));
-
-      setHistory((prev) => [{ expr: fullExpr, result: strRes }, ...prev.slice(0, 9)]);
+    // The keypad builds one binary operation at a time. Evaluate it directly
+    // instead of using Function/eval, which production CSP correctly blocks.
+    if (!operationMatch) {
+      if (!equation.trim()) return;
       setEquation('');
-      setDisplay(strRes);
-      analyticsRegistry.trackToolCalculation('scientific-calculator', 'calculators', 'equals');
-    } catch {
       setDisplay('Error');
+      return;
     }
+
+    const left = Number(operationMatch[1]);
+    const right = Number(display);
+    const operator = operationMatch[2];
+    let result: number;
+
+    switch (operator) {
+      case '+': result = left + right; break;
+      case '-': result = left - right; break;
+      case '*': result = left * right; break;
+      case '/': result = right === 0 ? Number.NaN : left / right; break;
+      default: result = Number.NaN;
+    }
+
+    if (!Number.isFinite(result)) {
+      setEquation('');
+      setDisplay('Error');
+      return;
+    }
+
+    const strRes = String(Number(result.toFixed(8)));
+    setHistory((prev) => [{ expr: fullExpr, result: strRes }, ...prev.slice(0, 9)]);
+    setEquation('');
+    setDisplay(strRes);
+    analyticsRegistry.trackToolCalculation('scientific-calculator', 'calculators', 'equals');
   };
 
   const handleCopy = () => {
